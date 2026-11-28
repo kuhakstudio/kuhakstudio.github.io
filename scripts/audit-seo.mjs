@@ -8,6 +8,7 @@ const pages = [
   ['index.html', '/'],
   ['shakchunnir-badhon/index.html', '/shakchunnir-badhon/'],
   ['shakchunnir-badhon/privacy.html', '/shakchunnir-badhon/privacy.html'],
+  ['pagla-taan/privacy.html', '/pagla-taan/privacy.html'],
   ['404.html', '/404.html'],
 ];
 const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m => [m[1], m[2]]));

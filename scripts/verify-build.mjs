@@ -10,11 +10,15 @@ const policySource = await readFile(path.join(root, 'shakchunnir-badhon/privacy.
 const policyOutput = await readFile(path.join(dist, 'shakchunnir-badhon/privacy.html'), 'utf8');
 const policyBody = html => html.match(/<main\b[\s\S]*?<\/main>/)?.[0];
 assert.equal(policyBody(policyOutput), policyBody(policySource), 'Privacy policy body must remain verbatim');
+// Pagla Taan's policy (the URL its Settings and Play listing use), same check.
+await copyFile(path.join(dist, 'pagla-taan/privacy/index.html'), path.join(dist, 'pagla-taan/privacy.html'));
+assert.equal(policyBody(await readFile(path.join(dist, 'pagla-taan/privacy.html'), 'utf8')),
+  policyBody(await readFile(path.join(root, 'pagla-taan/privacy.html'), 'utf8')), 'Pagla Taan privacy body must remain verbatim');
 const protectedFiles = ['app-ads.txt'];
 for (const file of protectedFiles) {
   assert.deepEqual(await readFile(path.join(dist, file)), await readFile(path.join(root, file)), `${file} must remain byte-for-byte unchanged`);
 }
-for (const file of ['index.html', 'shakchunnir-badhon/index.html', 'shakchunnir-badhon/privacy.html', '404.html']) {
+for (const file of ['index.html', 'shakchunnir-badhon/index.html', 'shakchunnir-badhon/privacy.html', 'pagla-taan/privacy.html', '404.html']) {
   const html = await readFile(path.join(dist, file), 'utf8');
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
   for (const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
