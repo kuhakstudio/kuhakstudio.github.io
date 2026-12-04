@@ -1,0 +1,61 @@
+---
+// /shakchunnir-badhon/play/: this game's link for ads and posts (each game gets its own /<game>/play/). Sends every visitor (same for everyone, no user-agent checks) straight on to
+// Shakchunnir Badhon on Google Play, passing the link's utm_* tags on as the Play referrer so Play Console can
+// show which campaign brought the installs. The page itself is only seen for a moment, or if the jump fails.
+// Standalone (no SiteLayout) so it loads and jumps as fast as possible on budget phones. Not indexed, not in the sitemap.
+import '../../../styles/global.css';
+import { PLAY_URL } from '../../../lib/utils';
+const site = Astro.site!;
+const title = 'Shakchunnir Badhon: free on Google Play';
+const description = 'Opening Google Play: run from Shakchunni in a Bengali folk-horror endless runner. Free on Android.';
+const image = new URL('/img/social/shakchunnir-badhon.jpg', site).href;
+const imageAlt = 'Kalu runs with his lantern as Shakchunni and the ghosts of Bengal give chase.';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href={new URL('/shakchunnir-badhon/play/', site).href} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta property="og:site_name" content="KUHAK Studio" />
+  <meta property="og:url" content={new URL('/shakchunnir-badhon/play/', site).href} />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#05090b" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline define:vars={{ PLAY_URL }}>
+    (function () {
+      // Keep only simple utm_* values, then hand them to Play as its referrer (Play Console reads utm_source/medium/campaign).
+      var q = new URLSearchParams(location.search), ref = new URLSearchParams(), ok = /^[\w.-]{1,60}$/;
+      [['utm_source', 'kuhakstudio'], ['utm_medium', 'play_link'], ['utm_campaign', ''], ['utm_content', '']].forEach(function (p) {
+        var v = q.get(p[0]) || p[1];
+        if (v && ok.test(v)) ref.set(p[0], v);
+      });
+      var url = PLAY_URL + '&referrer=' + encodeURIComponent(ref.toString());
+      window.__playUrl = url;
+      location.replace(url);
+    })();
+  </script>
+</head>
+<body class="grid min-h-svh place-items-center bg-[#05090b] px-6 text-center text-[#efe8da]">
+  <main>
+    <img src="/img/icon-256.png" alt="" width="256" height="256" class="mx-auto size-24 rounded-3xl shadow-[0_0_40px_-10px_#f04f06]" />
+    <h1 class="mt-6 font-['Atma'] text-3xl" lang="bn">শাঁকচুন্নির বাঁধন</h1>
+    <p class="mt-2 text-sm text-[#b9ad98]">Opening Google Play… / গুগল প্লে খুলছে…</p>
+    <a id="play" href={PLAY_URL} class="mt-8 inline-flex min-h-12 items-center rounded-full bg-linear-to-r from-[#d8430c] to-[#f0913f] px-7 text-sm font-bold text-[#1a0a03] shadow-[0_0_24px_-6px_#f04f06]">Get it free on Google Play</a>
+    <p class="mt-4 text-xs text-[#8a8070]">If nothing happens, tap the button.</p>
+  </main>
+  <script is:inline>if (window.__playUrl) document.getElementById('play').href = window.__playUrl;</script>
+</body>
+</html>

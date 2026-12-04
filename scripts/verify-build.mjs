@@ -18,7 +18,7 @@ const protectedFiles = ['app-ads.txt'];
 for (const file of protectedFiles) {
   assert.deepEqual(await readFile(path.join(dist, file)), await readFile(path.join(root, file)), `${file} must remain byte-for-byte unchanged`);
 }
-for (const file of ['index.html', 'shakchunnir-badhon/index.html', 'shakchunnir-badhon/privacy.html', 'pagla-taan/privacy.html', '404.html']) {
+for (const file of ['index.html', 'shakchunnir-badhon/index.html', 'shakchunnir-badhon/privacy.html', 'pagla-taan/privacy.html', '404.html', 'shakchunnir-badhon/play/index.html']) {
   const html = await readFile(path.join(dist, file), 'utf8');
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
   for (const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
