@@ -1,0 +1,116 @@
+---
+// "Who is Shakchunni?": the folk-tale ghost behind Shakchunnir Badhon, for people searching her name.
+// /shakchunni/ (English) and /bn/shakchunni/ (Bangla). Each language is written out here, not swapped.
+// Facts checked 2026-12-05: Wikipedia "Shakchunni", USC folklore archive, Lal Behari Day, Folk-Tales of Bengal
+// (1883, "A Ghostly Wife", Project Gutenberg #38488). The Bangla is a draft until a native speaker reviews it.
+import SiteLayout from '../layouts/SiteLayout.astro';
+import BorderGlow from './ui/BorderGlow';
+import { eyebrow, h2Small, ivory, band, rule } from '../lib/theme';
+import { sitePlayUrl } from '../lib/utils';
+import { VIDEOS } from '../lib/videos';
+interface Props { lang: 'en' | 'bn' }
+const { lang } = Astro.props;
+const bn = lang === 'bn';
+const site = Astro.site!;
+const path = bn ? '/bn/shakchunni/' : '/shakchunni/';
+const gamePath = bn ? '/bn/shakchunnir-badhon/' : '/shakchunnir-badhon/';
+const trailer = VIDEOS.find(v => v.key === 'trailer') ?? VIDEOS[0];
+const t = bn ? {
+  title: 'শাঁকচুন্নি কে? বাংলার লোককথার শাঁকচুন্নি ভূত',
+  description: 'শাঁকচুন্নি (শাকচুন্নি, শাঁখচুন্নি) বাংলার লোককথার বিবাহিত নারীর ভূত: সাদা শাড়ি, হাতে শাঁখা, গাছে বাস। নামের মানে, গল্প, আর শাঁকচুন্নি নিয়ে গেম শাঁকচুন্নির বাঁধন।',
+  eyebrow: 'বাংলার লোককথা',
+  h1: 'শাঁকচুন্নি কে?',
+  lead: 'বাংলার গ্রামের সবচেয়ে চেনা ভূতদের একজন: বিবাহিত নারীর ভূত, যে মরেও সংসারের সাধ ছাড়তে পারেনি।',
+  alt: 'সাদা শাড়ি আর হাতে শাঁখা-পলা পরা শাঁকচুন্নি',
+  sections: [
+    ['শাঁকচুন্নি মানে কী', [
+      'শাঁকচুন্নি (কেউ লেখেন শাকচুন্নি বা শাঁখচুন্নি) বাংলাদেশ আর পশ্চিমবঙ্গের গ্রামের ভূতের গল্পের এক চেনা চরিত্র। দাদি-নানির মুখে শোনা গল্পে সে বিবাহিত নারীর ভূত।',
+      'অনেকের মতে নামটা এসেছে <b>শাঁখা</b> থেকে: শঙ্খের তৈরি সাদা চুড়ি, যা বাংলার হিন্দু বিবাহিত নারীরা পরেন। মরার পরও শাঁকচুন্নির হাতে সেই শাঁখা থাকে, আর সেটাই তার পরিচয়।',
+    ]],
+    ['দেখতে কেমন, থাকে কোথায়', [
+      'গল্পে শাঁকচুন্নি পরে সাদা শাড়ি, হাতে শাঁখা। কোনো কোনো গল্পে তার গায়ের রং ফ্যাকাশে বা শাকের মতো সবজেটে। সে থাকে গাছে, প্রায়ই পুকুরঘাটের পাশের গাছে, আর সন্ধ্যার পর সেই পথ দিয়ে একা যাওয়া মানা।',
+      'বাংলার অন্য অনেক ভূতের মতো তারও মাছের লোভ।',
+    ]],
+    ['সে কী চায়', [
+      'শাঁকচুন্নি বিবাহিত জীবনের সাধ মেটার আগেই মারা গেছে। তাই সে আবার বউ হতে চায়। অনেক গল্পে সে কোনো জীবিত বউয়ের ওপর ভর করে, নয়তো তাকে সরিয়ে দিয়ে নিজেই সেই বউ সেজে সংসারে ঢুকে পড়ে। শেষে সাধারণত ওঝা এসে তাকে ধরে ফেলে, তাড়ায়।',
+    ]],
+    ['ছাপা বইয়ে শাঁকচুন্নি', [
+      'শাঁকচুন্নির গল্পের পুরোনো ছাপা রূপগুলোর একটি লালবিহারী দে-র <i>Folk-Tales of Bengal</i> (১৮৮৩) বইয়ের "A Ghostly Wife"। সেখানে পুকুরপাড়ের গাছে থাকা এক শাঁকচুন্নি এক ব্রাহ্মণের বউকে ধরে গাছে তুলে নেয়, আর নিজেই সেই বউ সেজে ঘরে ফেরে।',
+    ]],
+    ['গেমে শাঁকচুন্নি', [
+      '<b>শাঁকচুন্নির বাঁধন</b> কুহক স্টুডিওর ফ্রি অ্যান্ড্রয়েড গেম। এবার শাঁকচুন্নি বর খুঁজছে, আর পছন্দ করেছে কালুকে। লণ্ঠন হাতে কালু দৌড়ায় কাঁচা রাস্তা, বাঁশঝাড়, শ্মশান, আইল আর খালের ওপর দিয়ে; পথ আটকায় মেছো ভূত, পেত্নী, গেছো ভূত, কাকতাড়ুয়া। ঝাড়ু থাকলে শাঁকচুন্নির গালে এক বাড়ি!',
+    ]],
+  ],
+  play: 'গুগল প্লে থেকে ফ্রি নামান',
+  more: 'গেমটা সম্পর্কে আরও জানুন',
+  video: 'শাঁকচুন্নির বাঁধন: ট্রেলার',
+  spellings: 'অন্য বানান: শাঁকচুন্নি, শাকচুন্নি, শাঁখচুন্নি, শাঁকচুন্নি ভূত · Shakchunni, Shankchunni, Shankhachunni',
+} : {
+  title: 'Who is Shakchunni? The Ghost of Bengali Folklore',
+  description: 'Shakchunni (শাঁকচুন্নি, Shankchunni) is the ghost of a married woman in Bengali folk tales: white sari, conch-shell bangles, a tree by the pond. Her name, stories and game.',
+  eyebrow: 'Bengali folklore',
+  h1: 'Who is Shakchunni?',
+  lead: 'One of the best-known ghosts of Bengal: the ghost of a married woman who never stopped wanting her married life.',
+  alt: 'Shakchunni in her white sari with shakha and pola bangles',
+  sections: [
+    ['The name', [
+      'Shakchunni (Bangla শাঁকচুন্নি, also spelled Shankchunni, Shankhachunni or Sankchinni) is a ghost from the folk tales told in the villages of Bangladesh and West Bengal, the kind of story grandmothers tell after dark. She is the ghost of a married woman.',
+      'Many link her name to <b>shankha</b> (শাঁখা), the white conch-shell bangles worn by married Hindu women in Bengal. Shakchunni still wears them after death, and they are how you know her.',
+    ]],
+    ['What she looks like, where she lives', [
+      'In the stories she wears a white sari and her shankha bangles; some tellings give her pale or greenish skin. She lives in a tree, often one beside a village pond, and that path is not one to walk alone after dusk.',
+      'Like many Bengali ghosts, she has a weakness for fish.',
+    ]],
+    ['What she wants', [
+      'Shakchunni died before her wishes for married life came true, so she wants to be a wife again. In many tales she possesses a living wife, or gets rid of her and takes her place in the household. Usually an ojha, a village exorcist, finds her out and drives her away.',
+    ]],
+    ['Shakchunni in print', [
+      'One of the oldest printed versions is "A Ghostly Wife" in Lal Behari Day\'s <i>Folk-Tales of Bengal</i> (1883). A Sankchinni living in a tree on the bank of a pond seizes a Brahman\'s wife, carries her up into the tree, and goes home in her place.',
+    ]],
+    ['Shakchunni in the game', [
+      '<b>Shakchunnir Badhon</b> (শাঁকচুন্নির বাঁধন) is a free Android game by KUHAK Studio. This time Shakchunni wants a husband, and she has picked Kalu. He runs with his lantern down the mud road, through the bamboo groves and the cremation ground, along the paddy-field aal and across the khal, while Mechho Bhoot, Petni, Gechho Bhoot and the Kaktarua get in his way. With a jharu in his bag, he can whack her across the face.',
+    ]],
+  ],
+  play: 'Get it free on Google Play',
+  more: 'More about the game',
+  video: 'Shakchunnir Badhon: trailer',
+  spellings: 'Also spelled: Shakchunni, Shankchunni, Shankhachunni, Shakchunni bhoot · শাঁকচুন্নি, শাকচুন্নি, শাঁখচুন্নি',
+};
+const article = {
+  '@type': 'Article', '@id': new URL(path, site).href + '#article', headline: t.h1, description: t.description,
+  inLanguage: lang, image: new URL('/img/ghost-shakchunni.jpg', site).href, datePublished: '2026-12-05',
+  author: { '@id': new URL('/#organization', site).href }, publisher: { '@id': new URL('/#organization', site).href },
+  mainEntityOfPage: new URL(path, site).href, about: { '@type': 'Thing', name: 'Shakchunni', alternateName: ['শাঁকচুন্নি', 'Shankchunni', 'Shankhachunni'] },
+};
+const p = 'mb-5 text-sm leading-8 text-(--ink-2) [&_b]:text-(--ink) md:text-base md:leading-8';
+---
+<SiteLayout lang={lang} alternates={{ en: '/shakchunni/', bn: '/bn/shakchunni/' }} title={t.title} description={t.description} image="/img/social/shakchunnir-badhon.jpg" imageAlt={t.alt} extraGraph={[article]}>
+<main id="main">
+  <article class={`relative isolate py-14 md:py-20 ${band.night}`}>
+    <div class="mx-auto grid w-full max-w-[1100px] gap-10 px-5 sm:px-8 md:grid-cols-[1fr_340px] md:gap-14">
+      <div>
+        <p class={eyebrow}>{t.eyebrow}</p>
+        <h1 class={`mb-3 font-['Cinzel'] text-4xl leading-tight font-semibold md:text-5xl [[lang=bn]_&]:font-['Atma'] [[lang=bn]_&]:font-bold ${ivory}`}>{t.h1}</h1>
+        <p class="mb-8 font-['Atma'] text-2xl text-(--accent)" lang="bn">শাঁকচুন্নি <span class="font-['Cinzel'] text-base text-(--ink-3)" lang="en">Shakchunni</span></p>
+        <p class="mb-10 font-['Cormorant_Garamond'] text-2xl leading-snug text-(--lead) italic [[lang=bn]_&]:font-sans [[lang=bn]_&]:text-lg [[lang=bn]_&]:not-italic">{t.lead}</p>
+        {t.sections.map(([heading, paras]) => <section class="mb-8">
+          <h2 class={`${h2Small} mb-4 ${ivory}`}>{heading}</h2>
+          {paras.map(text => <p class={p} set:html={text} />)}
+        </section>)}
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href={sitePlayUrl(bn ? 'legend_bn' : 'legend_en')} target="_blank" rel="noopener noreferrer" class="relative inline-flex rounded-full bg-(--line)/10 p-px"><BorderGlow client:visible /><span class="relative z-10 inline-flex min-h-12 items-center gap-6 rounded-full bg-linear-to-r from-[#d8430c] to-[#f0913f] px-6 text-xs font-bold text-[#1a0a03]">{t.play}<span class="text-base" aria-hidden="true">↗︎</span></span></a>
+          <a href={gamePath} class="text-xs font-bold text-(--accent) hover:underline">{t.more} →</a>
+        </div>
+        <p class="mt-10 text-[11px] leading-6 text-(--ink-3)">{t.spellings}</p>
+      </div>
+      <aside class="flex flex-col gap-6">
+        <img decoding="async" width="600" height="750" src="/img/ghost-shakchunni.jpg" alt={t.alt} class="w-full rounded-2xl border border-(--line)/12 object-cover shadow-[0_30px_70px_-30px_rgba(0,0,0,.95),0_0_50px_-25px_rgba(240,79,6,.4)]" />
+        {trailer && <a href={`https://www.youtube.com/watch?v=${trailer.id}`} target="_blank" rel="noopener noreferrer" class="group block overflow-hidden rounded-2xl border border-(--line)/12">
+          <img loading="lazy" decoding="async" width="540" height="960" src={trailer.poster} alt={t.video} class="mx-auto max-h-[420px] w-auto transition-opacity group-hover:opacity-85" />
+          <span class="block bg-(--card) px-4 py-3 text-xs font-bold text-(--ink)">▶ {t.video} ↗︎</span>
+        </a>}
+      </aside>
+    </div>
+  </article>
+</main>
+</SiteLayout>

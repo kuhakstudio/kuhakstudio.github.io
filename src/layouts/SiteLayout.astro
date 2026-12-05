@@ -15,13 +15,19 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string; description: string; game?: boolean; image?: string;
   imageAlt?: string; canonicalPath?: string; noindex?: boolean;
+  /** Page language; a 'bn' page has its Bangla in the HTML (see src/middleware.ts). */
+  lang?: 'en' | 'bn';
+  /** The same page in both languages, for hreflang and the language button. */
+  alternates?: { en: string; bn: string };
+  /** Extra schema.org nodes for this page (e.g. an Article). */
+  extraGraph?: Record<string, unknown>[];
 }
 const {
   title, description, game = false, image = '/img/social/kuhak-studio.jpg',
   imageAlt = game
     ? 'Kalu runs with his lantern as Shakchunni and the ghosts of Bengal give chase.'
     : 'KUHAK Studio botanical emblem above a moonlit Bengal village and river.',
-  canonicalPath = Astro.url.pathname, noindex = false,
+  canonicalPath = Astro.url.pathname, noindex = false, lang = 'en', alternates, extraGraph = [],
 } = Astro.props;
 const site = Astro.site!;
 const canonical = new URL(canonicalPath, site);
@@ -42,7 +48,7 @@ const graph: Record<string, unknown>[] = [
   {
     '@type': 'WebPage', '@id': canonical.href + '#webpage', url: canonical.href,
     name: title, description, isPartOf: { '@id': websiteId },
-    inLanguage: 'en', primaryImageOfPage: { '@type': 'ImageObject', url: socialImage.href, width: 1200, height: 630, caption: imageAlt },
+    inLanguage: lang, primaryImageOfPage: { '@type': 'ImageObject', url: socialImage.href, width: 1200, height: 630, caption: imageAlt },
   },
 ];
 if (game) graph.push({
@@ -63,16 +69,22 @@ if (game) for (const video of VIDEOS) graph.push({
   embedUrl: `https://www.youtube.com/embed/${video.id}`, url: `https://www.youtube.com/watch?v=${video.id}`,
   publisher: { '@id': organizationId },
 });
+graph.push(...extraGraph);
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
-<html lang="en" class={`scroll-smooth scroll-pt-24 motion-reduce:scroll-auto ${themeVars}`}>
+<html lang={lang} data-lang-pair={alternates ? lang : undefined} class={`scroll-smooth scroll-pt-24 motion-reduce:scroll-auto ${themeVars}`}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {alternates && <>
+    <link rel="alternate" hreflang="en" href={new URL(alternates.en, site)} />
+    <link rel="alternate" hreflang="bn" href={new URL(alternates.bn, site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, site)} />
+  </>}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={socialImage} />
@@ -82,7 +94,8 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content={imageAlt} />
   <meta property="og:site_name" content="KUHAK Studio" />
-  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale" content={lang === 'bn' ? 'bn_BD' : 'en_US'} />
+  {alternates && <meta property="og:locale:alternate" content={lang === 'bn' ? 'en_US' : 'bn_BD'} />}
   <meta property="og:url" content={canonical} />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />

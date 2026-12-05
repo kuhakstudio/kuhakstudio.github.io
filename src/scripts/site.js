@@ -7,6 +7,22 @@ import dictionary from "../data/translations.json";
   const originals = new Map(nodes.map(node => [node, node.innerHTML]));
   let language = 'en';
   try { language = localStorage.getItem('kuhak-language') === 'bn' ? 'bn' : 'en'; } catch {}
+  // Pages with an English and a Bangla URL (html[data-lang-pair]): the button goes to the other URL, so the
+  // Bangla one gets shared and found. A reader who chose Bangla before is sent on to the Bangla URL.
+  const pair = document.documentElement.dataset.langPair;
+  if (pair) {
+    const other = pair === 'en' ? 'bn' : 'en';
+    const href = document.querySelector(`link[rel="alternate"][hreflang="${other}"]`)?.getAttribute('href');
+    const go = () => { try { localStorage.setItem('kuhak-language', other); } catch {} location.href = new URL(href).pathname + location.hash; };
+    if (pair === 'en' && language === 'bn' && href) { location.replace(new URL(href).pathname + location.hash); return; }
+    try { localStorage.setItem('kuhak-language', pair); } catch {}
+    document.querySelectorAll('.language-toggle').forEach(button => {
+      button.textContent = pair === 'en' ? 'বাংলা' : 'English';
+      button.setAttribute('aria-label', pair === 'en' ? 'Switch to Bangla' : 'Switch to English');
+      if (href) button.addEventListener('click', go);
+    });
+    return;
+  }
   function applyLanguage(next) {
     language = next;
     document.documentElement.lang = language;

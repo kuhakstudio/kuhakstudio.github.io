@@ -5,7 +5,10 @@ import { execFileSync } from 'node:child_process';
 const shared = ['src/components', 'src/layouts', 'src/data/translations.json'];
 const pages: [string, string[]][] = [
   ['/', ['src/pages/index.astro', ...shared]],
-  ['/shakchunnir-badhon/', ['src/pages/shakchunnir-badhon/index.astro', 'src/lib/videos.ts', ...shared]],
+  ['/shakchunnir-badhon/', ['src/components/ShakchunnirBadhonPage.astro', 'src/lib/videos.ts', ...shared]],
+  ['/bn/shakchunnir-badhon/', ['src/components/ShakchunnirBadhonPage.astro', 'src/lib/videos.ts', 'src/middleware.ts', ...shared]],
+  ['/shakchunni/', ['src/components/ShakchunniArticle.astro', ...shared]],
+  ['/bn/shakchunni/', ['src/components/ShakchunniArticle.astro', 'src/middleware.ts', ...shared]],
   ['/shakchunnir-badhon/privacy.html', ['src/data/privacy-main.html']],
   ['/pagla-taan/privacy.html', ['src/data/privacy-pagla-taan.html']],
 ];

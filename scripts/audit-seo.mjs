@@ -7,6 +7,9 @@ const origin = 'https://kuhakstudio.com';
 const pages = [
   ['index.html', '/'],
   ['shakchunnir-badhon/index.html', '/shakchunnir-badhon/'],
+  ['bn/shakchunnir-badhon/index.html', '/bn/shakchunnir-badhon/'],
+  ['shakchunni/index.html', '/shakchunni/'],
+  ['bn/shakchunni/index.html', '/bn/shakchunni/'],
   ['shakchunnir-badhon/privacy.html', '/shakchunnir-badhon/privacy.html'],
   ['pagla-taan/privacy.html', '/pagla-taan/privacy.html'],
   ['404.html', '/404.html'],
