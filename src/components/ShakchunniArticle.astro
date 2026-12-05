@@ -5,10 +5,11 @@
 // (1883, "A Ghostly Wife", Project Gutenberg #38488). The Bangla is a draft until a native speaker reviews it.
 import SiteLayout from '../layouts/SiteLayout.astro';
 import BorderGlow from './ui/BorderGlow';
-import { eyebrow, h2Small, ivory, band, rule } from '../lib/theme';
+import { eyebrow, h2Small, ivory, band } from '../lib/theme';
 import { sitePlayUrl } from '../lib/utils';
 import { VIDEOS } from '../lib/videos';
 interface Props { lang: 'en' | 'bn' }
+type Section = [heading: string, paragraphs: string[]];
 const { lang } = Astro.props;
 const bn = lang === 'bn';
 const site = Astro.site!;
@@ -93,7 +94,7 @@ const p = 'mb-5 text-sm leading-8 text-(--ink-2) [&_b]:text-(--ink) md:text-base
         <h1 class={`mb-3 font-['Cinzel'] text-4xl leading-tight font-semibold md:text-5xl [[lang=bn]_&]:font-['Atma'] [[lang=bn]_&]:font-bold ${ivory}`}>{t.h1}</h1>
         <p class="mb-8 font-['Atma'] text-2xl text-(--accent)" lang="bn">শাঁকচুন্নি <span class="font-['Cinzel'] text-base text-(--ink-3)" lang="en">Shakchunni</span></p>
         <p class="mb-10 font-['Cormorant_Garamond'] text-2xl leading-snug text-(--lead) italic [[lang=bn]_&]:font-sans [[lang=bn]_&]:text-lg [[lang=bn]_&]:not-italic">{t.lead}</p>
-        {t.sections.map(([heading, paras]) => <section class="mb-8">
+        {(t.sections as Section[]).map(([heading, paras]) => <section class="mb-8">
           <h2 class={`${h2Small} mb-4 ${ivory}`}>{heading}</h2>
           {paras.map(text => <p class={p} set:html={text} />)}
         </section>)}
