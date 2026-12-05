@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { PLAY_URL } from '../lib/utils';
+import { PLAY_URL, CF_ANALYTICS_TOKEN } from '../lib/utils';
 import { VIDEOS, YOUTUBE_CHANNEL } from '../lib/videos';
 import '@fontsource/atma/700.css';
 import '@fontsource/cinzel/500.css';
@@ -108,5 +108,6 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
   <slot />
   <Footer />
   <script>import '../scripts/site.js';</script>
+  {CF_ANALYTICS_TOKEN && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}></script>}
 </body>
 </html>

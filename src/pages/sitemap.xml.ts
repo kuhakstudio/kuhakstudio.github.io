@@ -1,6 +1,21 @@
 import type { APIRoute } from 'astro';
-export const GET: APIRoute = ({ site }) => {
-  const paths = ['/', '/shakchunnir-badhon/', '/shakchunnir-badhon/privacy.html', '/pagla-taan/privacy.html'];
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map(path => `<url><loc>${new URL(path, site)}</loc></url>`).join('')}</urlset>\n`,
-    { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+import { execFileSync } from 'node:child_process';
+// Each URL with the source files that make it; lastmod = the newest git commit touching them (needs full history,
+// so the deploy workflow checks out with fetch-depth 0). Left out if git can't answer, rather than guessed.
+const shared = ['src/components', 'src/layouts', 'src/data/translations.json'];
+const pages: [string, string[]][] = [
+  ['/', ['src/pages/index.astro', ...shared]],
+  ['/shakchunnir-badhon/', ['src/pages/shakchunnir-badhon/index.astro', 'src/lib/videos.ts', ...shared]],
+  ['/shakchunnir-badhon/privacy.html', ['src/data/privacy-main.html']],
+  ['/pagla-taan/privacy.html', ['src/data/privacy-pagla-taan.html']],
+];
+const lastmod = (files: string[]) => {
+  try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { encoding: 'utf8' }).trim(); } catch { return ''; }
 };
+export const GET: APIRoute = ({ site }) => new Response(
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(([path, files]) => {
+    const date = lastmod(files);
+    return `<url><loc>${new URL(path, site)}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}</url>`;
+  }).join('')}</urlset>\n`,
+  { headers: { 'Content-Type': 'application/xml; charset=utf-8' } },
+);
