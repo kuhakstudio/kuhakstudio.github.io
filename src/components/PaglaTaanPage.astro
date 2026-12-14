@@ -1,0 +1,194 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import GlowingEffect from './ui/GlowingEffect';
+import MovingBorder from './ui/MovingBorder';
+import BorderGlow from './ui/BorderGlow';
+import Spotlight from './ui/Spotlight';
+import { eyebrow, h2Small, ivory, lead, body, muted, rule, band } from '../lib/theme';
+import { PAGLA_LIVE, PAGLA_PLAY_URL, paglaPlayUrl } from '../lib/utils';
+// Pagla Taan: one page, two URLs, /pagla-taan/ (English) and /bn/pagla-taan/ (Bangla; src/middleware.ts swaps the
+// data-i18n text at build time). Images in public/img/pagla-taan/ are real in-game captures (1920x1016 window, cropped
+// to 16:9; race shots with --nohud, the খ্যাপ shots keep the HUD).
+// Until launch (PAGLA_LIVE false) the store button reads "Coming soon to Google Play" and links nowhere.
+interface Props { lang: 'en' | 'bn' }
+const { lang } = Astro.props;
+const meta = lang === 'bn' ? {
+  title: 'পাগলা টান · রিকশা, সিএনজি, গরুর গাড়ির রেসিং গেম, অ্যান্ড্রয়েডে',
+  description: 'পাগলা টান (Pagla Taan): কুহক স্টুডিওর বাংলাদেশি রেসিং গেম। রিকশা, সিএনজি, গরুর গাড়ি, নসিমন নিয়ে গ্রামের রাস্তা, হাট, হাওর আর মেলায় রেস; পুরান ঢাকায় খ্যাপ মারুন।',
+} : {
+  title: 'Pagla Taan · Bangladeshi Rickshaw & CNG Racing Game for Android',
+  description: 'Pagla Taan (পাগলা টান) is a Bangladeshi kart-style racing game by KUHAK Studio: race rickshaws, CNGs and bullock carts down village roads, then drive খ্যাপ fares in Old Dhaka.',
+};
+const P = '/img/pagla-taan';
+const card = "card relative rounded-2xl border border-(--line)/10 bg-linear-to-b from-(--t-1)/90 to-(--t-2)/90 shadow-[inset_0_1px_0_0_rgba(252,238,210,.07)] transition-transform duration-300 motion-safe:hover:-translate-y-1";
+const cardTitle = "[&_h3]:font-['Cinzel'] [&_h3]:text-base [&_h3]:font-semibold [&_h3]:tracking-[.04em] [&_h3]:text-(--ink) [[lang=bn]_&_h3]:font-sans";
+const rides = [
+  ['রিকশা', 'Rickshaw', 'pt.ride.rickshaw', 'Wheelie', 'rickshaw'],
+  ['সিএনজি', 'CNG', 'pt.ride.cng', 'Two-Wheel', 'cng'],
+  ['সাইকেল', 'Bicycle', 'pt.ride.bicycle', 'Wheelie', 'bicycle'],
+  ['ভ্যান গাড়ি', 'Van Gari', 'pt.ride.van', 'Wheelie', 'van'],
+  ['লেগুনা', 'Leguna', 'pt.ride.leguna', 'Ustad Taan!', 'leguna'],
+  ['গরুর গাড়ি', 'Bullock Cart', 'pt.ride.gorur', 'Bull Rush', 'gorur'],
+  ['ট্রাক্টর', 'Tractor', 'pt.ride.tractor', 'Bulldoze', 'tractor'],
+  ['পাওয়ার টিলার', 'Power Tiller', 'pt.ride.tiller', 'Full Gear', 'tiller'],
+  ['নসিমন', 'Nasimon', 'pt.ride.nasimon', 'Everybody Off!', 'nasimon'],
+];
+const roads = [
+  { img: 'map-village', bn: 'গ্রামের রাস্তা', en: 'Village Run', key: 'pt.map.village', text: 'Brick roads between paddy fields, mud huts and banana groves, a level crossing and a broken bridge.' },
+  { img: 'map-haat', bn: 'হাট', en: 'Market Town', key: 'pt.map.haat', text: 'A packed haat bazaar: stalls on the road, vans tipping over and vegetables everywhere.' },
+  { img: 'map-haor', bn: 'হাওর', en: 'Haor Rush', key: 'pt.map.haor', text: 'Narrow embankments across the wetlands, water on both sides, and ducks crossing in single file.' },
+  { img: 'map-mela', bn: 'মেলা', en: 'Mela Madness', key: 'pt.map.mela', text: 'The village fair at night: strings of bulbs, a ferris wheel and a crowd that will not move.' },
+];
+const shots = [1, 2, 3, 4, 5, 6, 7, 8];
+const shotAlt = ['A leguna packed with passengers in a kalboishakhi storm in the market town', 'A CNG spins out in the monsoon rain on a village road',
+  'A CNG in খ্যাপ mode on an Old Dhaka street, with the fare card and minimap', 'Racing past the stalls and the ferris wheel of the night mela',
+  'A tractor throws up spray on a flooded haor embankment', 'A bicycle racing through thick winter fog',
+  'The Chawkbazar Shahi Mosque in the Old Dhaka haze', 'A leguna crossing a bridge in the storm at dusk'];
+const gameNode = {
+  name: 'Pagla Taan', alternateName: 'পাগলা টান', operatingSystem: 'Android', gamePlatform: 'Android',
+  genre: ['Racing', 'Kart racing', 'Arcade'], ...(PAGLA_LIVE ? { installUrl: PAGLA_PLAY_URL, sameAs: [PAGLA_PLAY_URL] } : {}),
+};
+---
+<SiteLayout game lang={lang} alternates={{ en: '/pagla-taan/', bn: '/bn/pagla-taan/' }} title={meta.title} description={meta.description}
+  image="/img/social/pagla-taan.jpg" imageAlt="Pagla Taan: a packed nasimon and a painted rickshaw racing down a village road at dusk." gameNode={gameNode}>
+
+<header class="relative isolate w-full min-w-0 overflow-hidden border-b border-(--line)/10 bg-(--night) lg:flex lg:h-[clamp(600px,50vw,900px)] lg:items-center">
+  <picture class="block lg:absolute lg:inset-0 lg:-z-20">
+    <source media="(max-width: 767px)" srcset={`${P}/hero-mobile.webp`} />
+    <img decoding="async" src={`${P}/hero.webp`} alt="A packed nasimon and a painted rickshaw racing down a brick village road at dusk" width="1920" height="1080" class="aspect-[16/9] w-full object-cover lg:h-full lg:object-[65%_center]" fetchpriority="high" />
+  </picture>
+  <div class="pointer-events-none absolute inset-0 -z-10 hidden bg-linear-to-r from-(--night) via-(--night)/60 to-transparent lg:block" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-1/3 bg-linear-to-t from-(--night) to-transparent lg:block" aria-hidden="true"></div>
+  <Spotlight client:visible className="hidden lg:block [[data-theme=light]_&]:hidden" />
+  <div class="relative mx-auto w-full max-w-[1320px] px-5 pt-8 pb-10 sm:px-8 md:py-16">
+    <div class="max-w-2xl lg:max-w-[40%]">
+      <p class={eyebrow} data-i18n={PAGLA_LIVE ? 'pt.hero.label.live' : 'pt.hero.label'}>{PAGLA_LIVE ? 'A KUHAK ORIGINAL / OUT NOW ON ANDROID' : 'A KUHAK ORIGINAL / COMING SOON TO ANDROID'}</p>
+      <h1 class={`font-['Atma'] text-5xl leading-snug lg:text-6xl ${ivory}`} lang="bn">পাগলা টান<span class="sr-only" lang="en"> | Pagla Taan</span></h1>
+      <p class="mt-3 font-['Cinzel'] text-sm font-semibold tracking-[.18em] text-(--ink-2)">Pagla Taan</p>
+      <p class={`mt-7 text-[1.75rem] leading-snug ${lead}`} data-i18n="pt.hero.lead">Desi rides. Village roads.<br>Total madness.</p>
+      <p class={`mt-5 ${body}`} data-i18n="pt.hero.intro">Race rickshaws, CNGs, bullock carts and nasimons down the roads of Bangladesh, then work the packed streets of Old Dhaka for fares.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        {PAGLA_LIVE
+          ? <a href={paglaPlayUrl('pt_hero')} target="_blank" rel="noopener noreferrer" class="relative inline-flex rounded-full bg-(--line)/10 p-px"><BorderGlow client:visible /><span class="relative z-10 inline-flex min-h-12 items-center gap-6 rounded-full bg-linear-to-r from-[#d8430c] to-[#f0913f] px-6 text-xs font-bold text-[#1a0a03]"><span data-i18n="game.play">Get it on Google Play</span><span class="text-base" aria-hidden="true">↗︎</span></span></a>
+          : <span class="relative inline-flex rounded-full bg-(--line)/10 p-px"><BorderGlow client:visible /><span class="relative z-10 inline-flex min-h-12 items-center gap-3 rounded-full bg-linear-to-r from-[#d8430c] to-[#f0913f] px-6 text-xs font-bold text-[#1a0a03]"><span data-i18n="pt.soon">Coming soon to Google Play</span></span></span>}
+        <a href="#screens" class="relative inline-flex rounded-full bg-(--line)/10 p-px"><BorderGlow client:visible /><span class="relative z-10 inline-flex min-h-12 items-center gap-6 rounded-full bg-linear-to-r from-[#1c0c05] to-[#0a0705] px-6 text-xs font-bold text-[#fceed2]"><span data-i18n="nav.gallery">Gallery</span><span class="text-base text-[#f59a3c]" aria-hidden="true">↗︎</span></span></a>
+      </div>
+      <p class={`mt-6 text-[9px] tracking-wide ${muted}`} data-i18n="pt.hero.art">Captured in the game.</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class={`relative isolate py-14 md:py-20 pt-12 ${band.teal}`}>
+    <div class="text-center wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+      <p class={`${eyebrow} justify-center after:h-px after:w-8 after:shrink-0 after:bg-linear-to-l after:from-transparent after:to-(--accent-2)`} data-i18n="pt.50">A crazy desi racing game</p>
+      <p class="mx-auto mb-5 max-w-[760px] lead font-['Cormorant_Garamond'] text-2xl leading-snug font-medium text-(--lead) italic md:text-[1.75rem] [[lang=bn]_&]:font-sans [[lang=bn]_&]:text-xl [[lang=bn]_&]:not-italic" data-i18n="pt.51">Nine rides, four roads, cows, trains and wedding bands in the way,
+      and a bamboo lathi for the rider who tries to pass you.</p>
+      <ul class="justify-center pills my-5 flex flex-wrap gap-2 [&>li]:rounded-full [&>li]:border [&>li]:border-(--line)/15 [&>li]:bg-(--line)/[.04] [&>li]:px-4 [&>li]:py-1 [&>li]:text-[11px] [&>li]:text-(--ink-2)"><li data-i18n="game.52">Android</li><li data-i18n="pt.52">Free, optional ads</li><li data-i18n="game.54">Bangla &amp; English</li><li data-i18n="pt.53">Plays offline</li><li data-i18n="game.55">For ages 13+</li></ul>
+      <div class="justify-center actions mt-5 flex flex-wrap gap-3">
+        {PAGLA_LIVE
+          ? <a href={paglaPlayUrl('pt_page')} target="_blank" rel="noopener noreferrer" class="soon relative inline-flex overflow-hidden rounded-full p-px"><MovingBorder client:visible /><span class="relative z-10 inline-flex items-center gap-3 rounded-full border border-[#f59a3c]/25 bg-[#0d0805]/95 px-6 py-2.5 text-xs font-bold text-[#f5c48a]"><span data-i18n="pt.free">Get it free on Google Play</span><span class="text-base text-[#f59a3c]" aria-hidden="true">↗︎</span></span></a>
+          : <span class="soon relative inline-flex overflow-hidden rounded-full p-px"><MovingBorder client:visible /><span class="relative z-10 inline-flex items-center gap-3 rounded-full border border-[#f59a3c]/25 bg-[#0d0805]/95 px-6 py-2.5 text-xs font-bold text-[#f5c48a]"><span data-i18n="pt.soon">Coming soon to Google Play</span></span></span>}
+      </div>
+    </div>
+  </section>
+
+  <section id="modes" class={`relative isolate py-16 md:py-24 ${band.night} ${rule}`}>
+    <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+      <p class={eyebrow} data-i18n="pt.60">Two ways to play</p>
+      <h2 data-i18n="pt.61" class={`${h2Small} mb-8 ${ivory}`}>Race the villages. Work the city.</h2>
+      <div class="grid gap-5 md:grid-cols-2">
+        <article class={`${card} overflow-hidden ${cardTitle} [&_p]:text-sm [&_p]:leading-7 [&_p]:text-(--ink-3)`}><GlowingEffect client:visible />
+          <img loading="lazy" decoding="async" width="1280" height="720" src={`${P}/mode-race.jpg`} alt="A leguna tips onto two wheels beside a tractor on a haor road" class="aspect-video w-full object-cover">
+          <div class="p-6"><div class="mb-3 flex flex-wrap items-baseline gap-3"><span class="font-['Atma'] text-2xl text-(--accent)" lang="bn">রেস</span><h3 data-i18n="pt.62">Race</h3></div>
+          <p data-i18n="pt.63">Nine racers, one road. Kick the ride beside you or whack it with a lathi, grab clay pots of sweets for power-ups,
+          jump the broken bridge on a bamboo ramp, and get to the finish before the train does.</p></div></article>
+        <article class={`${card} overflow-hidden ${cardTitle} [&_p]:text-sm [&_p]:leading-7 [&_p]:text-(--ink-3)`}><GlowingEffect client:visible />
+          <img loading="lazy" decoding="async" width="1280" height="720" src={`${P}/mode-khep.jpg`} alt="A painted rickshaw on an Old Dhaka street in খ্যাপ mode" class="aspect-video w-full object-cover">
+          <div class="p-6"><div class="mb-3 flex flex-wrap items-baseline gap-3"><span class="font-['Atma'] text-2xl text-(--accent)" lang="bn">খ্যাপ</span><h3 data-i18n="pt.64">Khep: Old Dhaka</h3></div>
+          <p data-i18n="pt.65">Drive the packed streets of Puran Dhaka. Pick up passengers who argue about the fare, deliver parcels and
+          cargo, dodge the traffic police (or slip into a galli where they can't follow), and earn your taka.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="rides" class={`relative isolate py-16 md:py-24 ${band.dusk} ${rule}`}>
+    <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+      <p class={eyebrow} data-i18n="pt.70">Pick your ride</p>
+      <h2 data-i18n="pt.71" class={`${h2Small} mb-3 ${ivory}`}>Every ride drives differently</h2>
+      <p class="mb-8 max-w-[720px] muted text-sm leading-7 text-(--ink-3)" data-i18n="pt.72">Each one has its own special move. Start with the
+      rickshaw and the bicycle; win races and do khep to earn coins for the rest.</p>
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {rides.map(([bn, en, key, move, id]) => (
+          <li class={`${card} group overflow-hidden`}>
+            <div class="relative aspect-square overflow-hidden"><img loading="lazy" decoding="async" width="640" height="640" src={`${P}/ride-${id}.webp`} alt={`${en} with its driver on a Pagla Taan race road`} class="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"></div>
+            <div class="px-5 pt-4 pb-5"><span class="block font-['Atma'] text-2xl text-(--accent)" lang="bn">{bn}</span>
+            <span class="mt-1 block font-['Cinzel'] text-xs font-semibold tracking-[.08em] text-(--ink)">{en}</span>
+            <span class="mt-3 block text-[11px] text-(--ink-3)" data-i18n={key}>Special: {move}</span></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="roads" class={`relative isolate py-16 md:py-24 ${band.mist} ${rule}`}>
+    <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+      <p class={eyebrow} data-i18n="pt.80">The roads</p>
+      <h2 data-i18n="pt.81" class={`${h2Small} mb-3 ${ivory}`}>Four roads of Bangladesh</h2>
+      <p class="mb-9 max-w-[720px] muted text-sm leading-7 text-(--ink-3)" data-i18n="pt.82">Race at dawn, noon, dusk or night, through winter fog,
+      monsoon rain, a kalboishakhi storm or flood season, with water spraying off your wheels.</p>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {roads.map(r => (
+          <article class={`${card} overflow-hidden ${cardTitle}`}><GlowingEffect client:visible />
+            <img loading="lazy" decoding="async" width="1280" height="720" src={`${P}/${r.img}.jpg`} alt={`${r.en} race map`} class="aspect-video w-full object-cover">
+            <div class="p-5 [&_p]:mt-3 [&_p]:text-xs [&_p]:leading-6 [&_p]:text-(--ink-3)"><div class="flex flex-wrap items-baseline gap-3"><span class="font-['Atma'] text-xl text-(--accent)" lang="bn">{r.bn}</span><h3 data-i18n={`${r.key}.name`}>{r.en}</h3></div>
+            <p data-i18n={r.key}>{r.text}</p></div></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class={`relative isolate py-16 md:py-24 ${band.teal} ${rule}`}>
+    <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+      <p class={eyebrow} data-i18n="pt.90">Fight for first place</p>
+      <h2 data-i18n="pt.91" class={`${h2Small} mb-8 ${ivory}`}>Sweets on the road, sticks in the hand</h2>
+      <div class={`grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 lg:grid-cols-3 ${cardTitle} [&_h3]:mb-2 [&_p]:text-xs [&_p]:leading-6 [&_p]:text-(--ink-3)`}>
+        <div class={`${card} group overflow-hidden`}><GlowingEffect client:visible /><div class="aspect-video overflow-hidden rounded-t-2xl"><img loading="lazy" decoding="async" width="800" height="450" src={`${P}/pu-kick.jpg`} alt="The rickshaw puller swings a bamboo lathi at a rival" class="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"></div><div class="p-6"><h3 data-i18n="pt.92">Kick &amp; lathi</h3><p data-i18n="pt.93">Ride level with a rival and kick, or swing the bamboo lathi to send them wobbling.</p></div></div>
+        <div class={`${card} group overflow-hidden`}><GlowingEffect client:visible /><div class="aspect-video overflow-hidden rounded-t-2xl"><img loading="lazy" decoding="async" width="800" height="450" src={`${P}/pu-fuchka.jpg`} alt="Fuchka fire: flames and steam burst from the back of a rickshaw" class="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"></div><div class="p-6"><h3 data-i18n="pt.94">Fuchka fire</h3><p data-i18n="pt.95">One super-spicy fuchka: flames, steam and a burst of speed.</p></div></div>
+        <div class={`${card} group overflow-hidden`}><GlowingEffect client:visible /><div class="aspect-video overflow-hidden rounded-t-2xl"><img loading="lazy" decoding="async" width="800" height="450" src={`${P}/pu-glue.jpg`} alt="Throwing jackfruit glue at the rides ahead" class="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"></div><div class="p-6"><h3 data-i18n="pt.96">Jackfruit glue</h3><p data-i18n="pt.97">Throw a lump of sticky jackfruit sap at the ride ahead.</p></div></div>
+        <div class={`${card} group overflow-hidden`}><GlowingEffect client:visible /><div class="aspect-video overflow-hidden rounded-t-2xl"><img loading="lazy" decoding="async" width="800" height="450" src={`${P}/pu-horn.jpg`} alt="A leguna barging through the night traffic" class="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"></div><div class="p-6"><h3 data-i18n="pt.98">Hydraulic horn</h3><p data-i18n="pt.99">An ear-splitting bus horn that shakes everyone in front of you.</p></div></div>
+        <div class={`${card} group overflow-hidden`}><GlowingEffect client:visible /><div class="aspect-video overflow-hidden rounded-t-2xl"><img loading="lazy" decoding="async" width="800" height="450" src={`${P}/pu-doa.jpg`} alt="Mayer doa: the blessing shines over the rickshaw" class="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"></div><div class="p-6"><h3 data-i18n="pt.100">Mayer doa</h3><p data-i18n="pt.101">A mother's blessing: for a few seconds nothing on the road can touch you.</p></div></div>
+        <div class={`${card} group overflow-hidden`}><GlowingEffect client:visible /><div class="aspect-video overflow-hidden rounded-t-2xl"><img loading="lazy" decoding="async" width="800" height="450" src={`${P}/pu-heiyo.jpg`} alt="Villagers push a rickshaw down the road" class="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"></div><div class="p-6"><h3 data-i18n="pt.102">Heiyo push</h3><p data-i18n="pt.103">Stuck at a broken road or a flooded stretch? The villagers push you through.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens" class={`relative isolate py-16 md:py-24 ${band.night} ${rule}`}>
+    <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+      <p class={eyebrow} data-i18n="game.93">From the game</p>
+      <h2 data-i18n="pt.110" class={`${h2Small} mb-8 ${ivory}`}>Straight from the road</h2>
+      <div class="shots flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-2 xl:grid-cols-4 md:gap-5 md:overflow-visible [&>figure]:min-w-0 [&>figure]:flex-[0_0_85%] [&>figure]:snap-start [&>figure]:transition-all [&>figure]:duration-300 pointer-fine:[&:has(>figure:hover)>figure:not(:hover)]:scale-[.97] pointer-fine:[&:has(>figure:hover)>figure:not(:hover)]:opacity-55 pointer-fine:[&:has(>figure:hover)>figure:not(:hover)]:blur-[2px]">
+        {shots.map(n => (
+          <figure><a class="screenshot-open group relative block cursor-zoom-in overflow-hidden rounded-lg [&>img]:aspect-video [&>img]:w-full [&>img]:rounded-lg [&>img]:border [&>img]:border-(--line)/15 [&>img]:object-cover [&>img]:transition-all [&>img]:duration-500 motion-safe:[&:hover>img]:scale-105" href={`${P}/shot-${n}.jpg`}>
+            <img src={`${P}/shot-${n}.jpg`} alt={shotAlt[n - 1]} loading="lazy" width="1280" height="720" />
+            <span class="absolute right-2 bottom-2 grid size-8 place-items-center rounded-full bg-linear-to-br from-[#e2560f] to-[#f59a3c] text-lg text-[#1a0a03]" aria-hidden="true">↗︎</span></a></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class={`relative isolate py-16 md:py-24 ${band.dusk} ${rule}`}>
+    <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+      <p class={eyebrow} data-i18n="game.109">Questions</p>
+      <h2 data-i18n="game.110" class={`${h2Small} mb-5 ${ivory}`}>FAQ</h2>
+      <div class="faq max-w-4xl [&_details]:border-b [&_details]:border-(--line)/10 [&_details]:px-4 [&_details]:py-6 [&_details[open]]:rounded-xl [&_details[open]]:bg-[#f04f06]/[.07] [&_summary]:flex [&_summary]:cursor-pointer [&_summary]:list-none [&_summary]:items-center [&_summary]:justify-between [&_summary]:gap-5 [&_summary]:text-sm [&_summary]:font-bold [&_summary]:after:text-xl [&_summary]:after:text-(--accent) [&_summary]:after:content-['+'] [&_details[open]_summary]:after:content-['−'] [&_p]:mt-4 [&_p]:text-sm [&_p]:leading-7 [&_p]:text-(--ink-3) [&_a]:text-(--accent) [&_a]:underline">
+        <details><summary data-i18n="game.111">Is it free?</summary><p data-i18n="pt.120">Yes. Ads are optional: watch one to double your race coins, take a bigger daily gift or test-drive a locked ride. Now and then a short ad plays between races. Rides are earned by playing, never sold for power.</p></details>
+        <details><summary data-i18n="game.113">When and where can I play it?</summary><p data-i18n={PAGLA_LIVE ? 'pt.121.live' : 'pt.121'}>{PAGLA_LIVE ? 'It is out now on Google Play for Android phones, free.' : 'It is coming soon to Google Play for Android phones, free. Follow the studio on Facebook to hear the day it launches.'}</p></details>
+        <details><summary data-i18n="game.115">Which languages?</summary><p data-i18n="pt.122">Bangla and English, switchable in the settings. Passengers and people on the street talk in regional dialects.</p></details>
+        <details><summary data-i18n="pt.123">Do I need the internet?</summary><p data-i18n="pt.124">No. The game plays offline. With a connection you also get the optional ads, cloud save with Google Play Games and update notices.</p></details>
+        <details><summary data-i18n="game.119">Will it run on my phone?</summary><p data-i18n="pt.125">It is built for budget Android phones too. The graphics setting picks the right level automatically, and you can change it yourself.</p></details>
+        <details><summary data-i18n="game.121">What data does the game collect?</summary><p data-i18n="pt.126">The game keeps your progress on your phone, and in your Google Play Games account if you sign in. Ads are served by Google AdMob, which collects some device data. See the <a href="/pagla-taan/privacy.html">privacy policy</a>.</p></details>
+      </div>
+    </div>
+  </section>
+<section class={`game-community relative isolate py-16 text-center ${band.deep} ${rule}`}><div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8"><a class="relative inline-flex rounded-full bg-(--line)/10 p-px" href="https://www.facebook.com/kuhakstudio" target="_blank" rel="noopener noreferrer"><BorderGlow client:visible /><span class="relative z-10 inline-flex min-h-12 items-center gap-6 rounded-full bg-linear-to-r from-[#1c0c05] to-[#0a0705] px-6 text-xs font-bold text-[#fceed2]"><span data-i18n="nav.follow">Follow the studio</span><span class="text-base text-[#f59a3c]" aria-hidden="true">↗︎</span></span></a></div></section></main>
+</SiteLayout>

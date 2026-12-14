@@ -84,7 +84,7 @@ import dictionary from "../data/translations.json";
     const thumb = links[index].querySelector('img');
     image.src = links[index].href;
     image.alt = thumb.alt;
-    dialog.querySelector('.viewer-caption').textContent = links[index].closest('figure').querySelector('figcaption').textContent;
+    dialog.querySelector('.viewer-caption').textContent = links[index].closest('figure').querySelector('figcaption')?.textContent ?? thumb.alt;
     dialog.querySelector('.viewer-count').textContent = `${index + 1} / ${links.length}`;
     original.href = links[index].href;
     original.textContent = bangla() ? 'মূল ছবি খুলুন ↗︎' : 'Open original ↗︎';

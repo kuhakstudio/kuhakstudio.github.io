@@ -21,13 +21,15 @@ interface Props {
   alternates?: { en: string; bn: string };
   /** Extra schema.org nodes for this page (e.g. an Article). */
   extraGraph?: Record<string, unknown>[];
+  /** On a game page other than Shakchunnir Badhon: that game's schema.org VideoGame node (replaces the default). */
+  gameNode?: Record<string, unknown>;
 }
 const {
   title, description, game = false, image = '/img/social/kuhak-studio.jpg',
   imageAlt = game
     ? 'Kalu runs with his lantern as Shakchunni and the ghosts of Bengal give chase.'
     : 'KUHAK Studio botanical emblem above a moonlit Bengal village and river.',
-  canonicalPath = Astro.url.pathname, noindex = false, lang = 'en', alternates, extraGraph = [],
+  canonicalPath = Astro.url.pathname, noindex = false, lang = 'en', alternates, extraGraph = [], gameNode,
 } = Astro.props;
 const site = Astro.site!;
 const canonical = new URL(canonicalPath, site);
@@ -51,7 +53,9 @@ const graph: Record<string, unknown>[] = [
     inLanguage: lang, primaryImageOfPage: { '@type': 'ImageObject', url: socialImage.href, width: 1200, height: 630, caption: imageAlt },
   },
 ];
-if (game) graph.push({
+if (game && gameNode) graph.push({ '@type': 'VideoGame', '@id': canonical.href + '#game', url: canonical.href, description,
+  image: socialImage.href, inLanguage: ['en', 'bn'], publisher: { '@id': organizationId }, ...gameNode });
+else if (game) graph.push({
   '@type': 'VideoGame', '@id': canonical.href + '#game',
   name: 'Shakchunnir Badhon', alternateName: 'শাঁকচুন্নির বাঁধন',
   url: canonical.href, description, image: socialImage.href,
@@ -62,7 +66,7 @@ if (game) graph.push({
   sameAs: [PLAY_URL, 'https://www.facebook.com/shakchunnirbadhon/'],
   trailer: { '@id': canonical.href + '#video-trailer' },
 });
-if (game) for (const video of VIDEOS) graph.push({
+if (game && !gameNode) for (const video of VIDEOS) graph.push({
   '@type': 'VideoObject', '@id': canonical.href + '#video-' + video.key,
   name: video.name, description: video.description,
   thumbnailUrl: new URL(video.poster, site).href, uploadDate: video.uploadDate, duration: video.duration,

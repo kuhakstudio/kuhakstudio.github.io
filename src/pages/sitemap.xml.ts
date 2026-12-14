@@ -10,6 +10,8 @@ const pages: [string, string[]][] = [
   ['/shakchunni/', ['src/components/ShakchunniArticle.astro', ...shared]],
   ['/bn/shakchunni/', ['src/components/ShakchunniArticle.astro', 'src/middleware.ts', ...shared]],
   ['/shakchunnir-badhon/privacy.html', ['src/data/privacy-main.html']],
+  ['/pagla-taan/', ['src/components/PaglaTaanPage.astro', 'public/img/pagla-taan', ...shared]],
+  ['/bn/pagla-taan/', ['src/components/PaglaTaanPage.astro', 'public/img/pagla-taan', 'src/middleware.ts', ...shared]],
   ['/pagla-taan/privacy.html', ['src/data/privacy-pagla-taan.html']],
 ];
 const lastmod = (files: string[]) => {

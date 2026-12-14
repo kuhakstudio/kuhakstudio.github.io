@@ -11,6 +11,8 @@ const pages = [
   ['shakchunni/index.html', '/shakchunni/'],
   ['bn/shakchunni/index.html', '/bn/shakchunni/'],
   ['shakchunnir-badhon/privacy.html', '/shakchunnir-badhon/privacy.html'],
+  ['pagla-taan/index.html', '/pagla-taan/'],
+  ['bn/pagla-taan/index.html', '/bn/pagla-taan/'],
   ['pagla-taan/privacy.html', '/pagla-taan/privacy.html'],
   ['404.html', '/404.html'],
 ];
@@ -58,7 +60,7 @@ for (const [file, pathname] of pages) {
     const data = JSON.parse(structured[1]);assert.equal(data['@context'], 'https://schema.org');
     assert(data['@graph'].some(item => item['@type'] === 'Organization'));
     assert(data['@graph'].some(item => item['@type'] === 'WebPage' && item.url === origin + pathname));
-    if (file === 'shakchunnir-badhon/index.html') {
+    if (file === 'shakchunnir-badhon/index.html' || file === 'pagla-taan/index.html') {
       const game = data['@graph'].find(item => item['@type'] === 'VideoGame');assert(game && game.operatingSystem === 'Android');
       assert(!game.aggregateRating && !game.offers && !game.datePublished, 'Do not invent ratings, availability, or launch dates');
     }

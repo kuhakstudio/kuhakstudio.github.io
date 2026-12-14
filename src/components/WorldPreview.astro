@@ -2,15 +2,36 @@
 import ScreenshotGallery from './ScreenshotGallery.astro';
 import NightSky from './ui/NightSky';
 import { eyebrow, h2, ivory, body, muted, rule, band, textLink } from '../lib/theme';
+// Pagla Taan has no video yet: three landscape screenshots (when a trailer is on YouTube, lead with it here)
+const ptShots = [
+  { file: 'shot-4', alt: 'Racing past the stalls and the ferris wheel of the night mela', caption: 'The night mela', key: 'pt.preview.mela' },
+  { file: 'shot-3', alt: 'A CNG in Khep mode on an Old Dhaka street, with the fare card and minimap', caption: 'Khep in Old Dhaka', key: 'pt.preview.khep' },
+  { file: 'shot-5', alt: 'A tractor throws up spray on a flooded haor embankment', caption: 'The flooded haor', key: 'pt.preview.haor' },
+];
+const sub = "mb-5 font-['Atma'] text-2xl text-(--accent)";
 ---
 <section class={`world-preview relative isolate overflow-hidden py-16 md:py-24 ${band.night} ${rule}`}>
   <NightSky client:visible density={0.00007} className="-z-10 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_60%)] [[data-theme=light]_&]:hidden" />
   <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
     <div class="section-heading mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
       <div><p class={eyebrow} data-i18n="preview.label">IN-GAME / FIRST LOOK</p><h2 data-i18n="copy.playable" class={`${h2} ${ivory}`}>Some Stories Are Meant to Be Played.</h2></div>
-      <p class={`section-aside max-w-72 ${body} ${muted}`} data-i18n="preview.copy">From moonlit paddy fields to storm-swept waterways. A first look at the world of Shakchunnir Badhon.</p>
+      <p class={`section-aside max-w-72 ${body} ${muted}`} data-i18n="preview.copy">From moonlit paddy fields to flooded haor roads. A first look at the worlds of Shakchunnir Badhon and Pagla Taan.</p>
     </div>
+    <h3 class={sub} lang="bn">শাঁকচুন্নির বাঁধন <span class="ml-2 font-['Cinzel'] text-xs tracking-[.12em] text-(--ink-3)">Shakchunnir Badhon</span></h3>
     <ScreenshotGallery videos only={['field', 'khal', 'storm', 'blood']} />
     <div class="mt-10 text-center"><a class={textLink} href="/shakchunnir-badhon/#screens"><span data-i18n="preview.link">Explore the game’s world</span> ↗︎</a></div>
+    <h3 class={`${sub} mt-16`} lang="bn">পাগলা টান <span class="ml-2 font-['Cinzel'] text-xs tracking-[.12em] text-(--ink-3)">Pagla Taan</span></h3>
+    <div class="shots flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible [&>figure]:min-w-0 [&>figure]:flex-[0_0_85%] [&>figure]:snap-start [&>figure]:transition-all [&>figure]:duration-300 [&>figure]:ease-out pointer-fine:[&:has(>figure:hover)>figure:not(:hover)]:scale-[.97] pointer-fine:[&:has(>figure:hover)>figure:not(:hover)]:opacity-55 pointer-fine:[&:has(>figure:hover)>figure:not(:hover)]:blur-[2px] [&_figcaption]:mt-3 [&_figcaption]:text-center [&_figcaption]:font-['Cinzel'] [&_figcaption]:text-[10px] [&_figcaption]:tracking-[.12em] [&_figcaption]:text-(--ink-3) [[lang=bn]_&_figcaption]:font-sans [[lang=bn]_&_figcaption]:tracking-normal">
+      {ptShots.map(shot => (
+        <figure>
+          <a class="screenshot-open group relative block cursor-zoom-in overflow-hidden rounded-lg [&>img]:aspect-video [&>img]:w-full [&>img]:rounded-lg [&>img]:border [&>img]:border-(--line)/15 [&>img]:shadow-[0_20px_50px_-25px_rgba(0,0,0,.9)] [&>img]:object-cover [&>img]:transition-all [&>img]:duration-500 motion-safe:[&:hover>img]:scale-105 [&:hover>img]:brightness-110" href={`/img/pagla-taan/${shot.file}.jpg`}>
+            <img src={`/img/pagla-taan/${shot.file}.jpg`} alt={shot.alt} loading="lazy" width="1280" height="720" />
+            <span class="absolute right-2 bottom-2 grid size-8 place-items-center rounded-full bg-linear-to-br from-[#e2560f] to-[#f59a3c] text-lg text-[#1a0a03] shadow-[0_0_14px_-2px_#f04f06]" aria-hidden="true">↗︎</span>
+          </a>
+          <figcaption data-i18n={shot.key}>{shot.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="mt-10 text-center"><a class={textLink} href="/pagla-taan/#screens"><span data-i18n="pt.preview.link">Explore the roads of Pagla Taan</span> ↗︎</a></div>
   </div>
 </section>
