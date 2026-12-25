@@ -9,7 +9,7 @@ import { PAGLA_LIVE, PAGLA_PLAY_URL, paglaPlayUrl } from '../lib/utils';
 // Pagla Taan: one page, two URLs, /pagla-taan/ (English) and /bn/pagla-taan/ (Bangla; src/middleware.ts swaps the
 // data-i18n text at build time). Images in public/img/pagla-taan/ are real in-game captures (1920x1016 window, cropped
 // to 16:9; race shots with --nohud, the খ্যাপ shots keep the HUD).
-// Until launch (PAGLA_LIVE false) the store button reads "Coming soon to Google Play" and links nowhere.
+// With PAGLA_LIVE false (before launch) the store button reads "Coming soon to Google Play" and links nowhere.
 interface Props { lang: 'en' | 'bn' }
 const { lang } = Astro.props;
 const meta = lang === 'bn' ? {
