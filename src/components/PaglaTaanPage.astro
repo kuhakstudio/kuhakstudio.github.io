@@ -14,10 +14,10 @@ interface Props { lang: 'en' | 'bn' }
 const { lang } = Astro.props;
 const meta = lang === 'bn' ? {
   title: 'পাগলা টান · রিকশা, সিএনজি, গরুর গাড়ির রেসিং গেম, অ্যান্ড্রয়েডে',
-  description: 'পাগলা টান (Pagla Taan): কুহক স্টুডিওর বাংলাদেশি রেসিং গেম। রিকশা, সিএনজি, গরুর গাড়ি, নসিমন নিয়ে গ্রামের রাস্তা, হাট, হাওর আর মেলায় রেস; পুরান ঢাকায় খ্যাপ মারুন।',
+  description: 'পাগলা টান (Pagla Taan): কুহক স্টুডিওর বাংলাদেশি রেসিং গেম। রিকশা, সিএনজি, গরুর গাড়ি, নসিমন নিয়ে ঢাকার ৮ রাস্তা, হাট, হাওর আর মেলায় রেস; ঢাকার ৮ এলাকায় খ্যাপ মারুন।',
 } : {
   title: 'Pagla Taan · Bangladeshi Rickshaw & CNG Racing Game for Android',
-  description: 'Pagla Taan (পাগলা টান) is a Bangladeshi kart-style racing game by KUHAK Studio: race rickshaws, CNGs and bullock carts down village roads, then drive খ্যাপ fares in Old Dhaka.',
+  description: 'Pagla Taan (পাগলা টান) is a Bangladeshi kart-style racing game by KUHAK Studio: race rickshaws, CNGs and bullock carts across Dhaka and the villages, and drive খ্যাপ fares in 8 areas.',
 };
 const P = '/img/pagla-taan';
 const card = "card relative rounded-2xl border border-(--line)/10 bg-linear-to-b from-(--t-1)/90 to-(--t-2)/90 shadow-[inset_0_1px_0_0_rgba(252,238,210,.07)] transition-transform duration-300 motion-safe:hover:-translate-y-1";
@@ -38,6 +38,17 @@ const roads = [
   { img: 'map-haat', bn: 'হাট', en: 'Market Town', key: 'pt.map.haat', text: 'A packed haat bazaar: stalls on the road, vans tipping over and vegetables everywhere.' },
   { img: 'map-haor', bn: 'হাওর', en: 'Haor Rush', key: 'pt.map.haor', text: 'Narrow embankments across the wetlands, water on both sides, and ducks crossing in single file.' },
   { img: 'map-mela', bn: 'মেলা', en: 'Mela Madness', key: 'pt.map.mela', text: 'The village fair at night: strings of bulbs, a ferris wheel and a crowd that will not move.' },
+];
+// The 8 Dhaka routes (version 1.4.0, 2026-12-29): from → to, pictures from the game
+const dhaka = [
+  { img: 'map-dhaka', bn: 'আসাদ গেট → হাতিরঝিল', en: 'Asad Gate → Hatirjheel', key: 'pt.map.dhaka', text: 'Through the metro station, over the bus roofs of Farmgate and across the boats to the arches of Hatirjheel.' },
+  { img: 'map-motijheel', bn: 'শাহবাগ → কমলাপুর', en: 'Shahbagh → Kamalapur', key: 'pt.map.motijheel', text: 'Flower stalls, book lanes, money rain in Motijheel, and a race down the platform beside a moving train.' },
+  { img: 'map-dhanmondi', bn: 'মোহাম্মদপুর → টিএসসি', en: 'Mohammadpur → TSC', key: 'pt.map.dhanmondi', text: 'Over the lake bridge, across an open-air stage and right through the sari lanes of New Market.' },
+  { img: 'map-puran', bn: 'লালবাগ → বাহাদুর শাহ পার্ক', en: 'Lalbagh → Bahadur Shah Park', key: 'pt.map.puran', text: 'In through the fort gate, under the hanging cloths of Islampur and a jump through two launches at Sadarghat.' },
+  { img: 'map-airport', bn: 'উত্তরা → বনানী', en: 'Uttara → Banani', key: 'pt.map.airport', text: 'Through the airport terminal, under a jet and off the end of a broken flyover.' },
+  { img: 'map-mirpur', bn: 'পল্লবী → আগারগাঁও', en: 'Pallabi → Agargaon', key: 'pt.map.mirpur', text: 'The weavers\' shed, the stadium, then up onto the metro line to race the train.' },
+  { img: 'map-gulshan', bn: 'বনানী → রামপুরা', en: 'Banani → Rampura', key: 'pt.map.gulshan', text: 'Glass towers, the garden circle and a leap from one building to the next.' },
+  { img: 'map-gazipur', bn: 'টঙ্গী → গাজীপুর', en: 'Tongi → Gazipur', key: 'pt.map.gazipur', text: 'Factory traffic, a shortcut right through a garment floor and the shade of the Bhawal forest.' },
 ];
 const shots = [1, 2, 3, 4, 5, 6, 7, 8];
 const shotAlt = ['A leguna packed with passengers in a kalboishakhi storm in the market town', 'A CNG spins out in the monsoon rain on a village road',
@@ -65,8 +76,8 @@ const gameNode = {
       <p class={eyebrow} data-i18n={PAGLA_LIVE ? 'pt.hero.label.live' : 'pt.hero.label'}>{PAGLA_LIVE ? 'A KUHAK ORIGINAL / OUT NOW ON ANDROID' : 'A KUHAK ORIGINAL / COMING SOON TO ANDROID'}</p>
       <h1 class={`font-['Atma'] text-5xl leading-snug lg:text-6xl ${ivory}`} lang="bn">পাগলা টান<span class="sr-only" lang="en"> | Pagla Taan</span></h1>
       <p class="mt-3 font-['Cinzel'] text-sm font-semibold tracking-[.18em] text-(--ink-2)">Pagla Taan</p>
-      <p class={`mt-7 text-[1.75rem] leading-snug ${lead}`} data-i18n="pt.hero.lead">Desi rides. Village roads.<br>Total madness.</p>
-      <p class={`mt-5 ${body}`} data-i18n="pt.hero.intro">Race rickshaws, CNGs, bullock carts and nasimons down the roads of Bangladesh, then work the packed streets of Old Dhaka for fares.</p>
+      <p class={`mt-7 text-[1.75rem] leading-snug ${lead}`} data-i18n="pt.hero.lead">Desi rides. Dhaka to the village.<br>Total madness.</p>
+      <p class={`mt-5 ${body}`} data-i18n="pt.hero.intro">Race rickshaws, CNGs, bullock carts and nasimons down the roads of Bangladesh, then work the packed streets of Dhaka for fares.</p>
       <div class="mt-8 flex flex-wrap gap-3">
         {PAGLA_LIVE
           ? <a href={paglaPlayUrl('pt_hero')} target="_blank" rel="noopener noreferrer" class="relative inline-flex rounded-full bg-(--line)/10 p-px"><BorderGlow client:visible /><span class="relative z-10 inline-flex min-h-12 items-center gap-6 rounded-full bg-linear-to-r from-[#d8430c] to-[#f0913f] px-6 text-xs font-bold text-[#1a0a03]"><span data-i18n="game.play">Get it on Google Play</span><span class="text-base" aria-hidden="true">↗︎</span></span></a>
@@ -82,7 +93,7 @@ const gameNode = {
   <section class={`relative isolate py-14 md:py-20 pt-12 ${band.teal}`}>
     <div class="text-center wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
       <p class={`${eyebrow} justify-center after:h-px after:w-8 after:shrink-0 after:bg-linear-to-l after:from-transparent after:to-(--accent-2)`} data-i18n="pt.50">A crazy desi racing game</p>
-      <p class="mx-auto mb-5 max-w-[760px] lead font-['Cormorant_Garamond'] text-2xl leading-snug font-medium text-(--lead) italic md:text-[1.75rem] [[lang=bn]_&]:font-sans [[lang=bn]_&]:text-xl [[lang=bn]_&]:not-italic" data-i18n="pt.51">Nine rides, four roads, cows, trains and wedding bands in the way,
+      <p class="mx-auto mb-5 max-w-[760px] lead font-['Cormorant_Garamond'] text-2xl leading-snug font-medium text-(--lead) italic md:text-[1.75rem] [[lang=bn]_&]:font-sans [[lang=bn]_&]:text-xl [[lang=bn]_&]:not-italic" data-i18n="pt.51">Nine rides, twelve roads, cows, trains and wedding bands in the way,
       and a bamboo lathi for the rider who tries to pass you.</p>
       <ul class="justify-center pills my-5 flex flex-wrap gap-2 [&>li]:rounded-full [&>li]:border [&>li]:border-(--line)/15 [&>li]:bg-(--line)/[.04] [&>li]:px-4 [&>li]:py-1 [&>li]:text-[11px] [&>li]:text-(--ink-2)"><li data-i18n="game.52">Android</li><li data-i18n="pt.52">Free, optional ads</li><li data-i18n="game.54">Bangla &amp; English</li><li data-i18n="pt.53">Plays offline</li><li data-i18n="game.55">For ages 13+</li></ul>
       <div class="justify-center actions mt-5 flex flex-wrap gap-3">
@@ -96,7 +107,7 @@ const gameNode = {
   <section id="modes" class={`relative isolate py-16 md:py-24 ${band.night} ${rule}`}>
     <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
       <p class={eyebrow} data-i18n="pt.60">Two ways to play</p>
-      <h2 data-i18n="pt.61" class={`${h2Small} mb-8 ${ivory}`}>Race the villages. Work the city.</h2>
+      <h2 data-i18n="pt.61" class={`${h2Small} mb-8 ${ivory}`}>Race the roads. Work the city.</h2>
       <div class="grid gap-5 md:grid-cols-2">
         <article class={`${card} overflow-hidden ${cardTitle} [&_p]:text-sm [&_p]:leading-7 [&_p]:text-(--ink-3)`}><GlowingEffect client:visible />
           <img loading="lazy" decoding="async" width="1280" height="720" src={`${P}/mode-race.jpg`} alt="A leguna tips onto two wheels beside a tractor on a haor road" class="aspect-video w-full object-cover">
@@ -105,8 +116,8 @@ const gameNode = {
           jump the broken bridge on a bamboo ramp, and get to the finish before the train does.</p></div></article>
         <article class={`${card} overflow-hidden ${cardTitle} [&_p]:text-sm [&_p]:leading-7 [&_p]:text-(--ink-3)`}><GlowingEffect client:visible />
           <img loading="lazy" decoding="async" width="1280" height="720" src={`${P}/mode-khep.jpg`} alt="A painted rickshaw on an Old Dhaka street in খ্যাপ mode" class="aspect-video w-full object-cover">
-          <div class="p-6"><div class="mb-3 flex flex-wrap items-baseline gap-3"><span class="font-['Atma'] text-2xl text-(--accent)" lang="bn">খ্যাপ</span><h3 data-i18n="pt.64">Khep: Old Dhaka</h3></div>
-          <p data-i18n="pt.65">Drive the packed streets of Puran Dhaka. Pick up passengers who argue about the fare, deliver parcels and
+          <div class="p-6"><div class="mb-3 flex flex-wrap items-baseline gap-3"><span class="font-['Atma'] text-2xl text-(--accent)" lang="bn">খ্যাপ</span><h3 data-i18n="pt.64">Khep: 8 areas of Dhaka</h3></div>
+          <p data-i18n="pt.65">Start in Puran Dhaka and open seven more areas as you finish trips, from New Market to Gazipur. Pick up passengers who argue about the fare, deliver parcels and
           cargo, dodge the traffic police (or slip into a galli where they can't follow), and earn your taka.</p></div></article>
       </div>
     </div>
@@ -133,9 +144,19 @@ const gameNode = {
   <section id="roads" class={`relative isolate py-16 md:py-24 ${band.mist} ${rule}`}>
     <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
       <p class={eyebrow} data-i18n="pt.80">The roads</p>
-      <h2 data-i18n="pt.81" class={`${h2Small} mb-3 ${ivory}`}>Four roads of Bangladesh</h2>
+      <h2 data-i18n="pt.81" class={`${h2Small} mb-3 ${ivory}`}>Twelve roads: eight in Dhaka, four in the villages</h2>
       <p class="mb-9 max-w-[720px] muted text-sm leading-7 text-(--ink-3)" data-i18n="pt.82">Race at dawn, noon, dusk or night, through winter fog,
       monsoon rain, a kalboishakhi storm or flood season, with water spraying off your wheels.</p>
+      <h3 class="mb-5 flex flex-wrap items-center gap-3 font-['Cinzel'] text-base font-semibold tracking-[.04em] text-(--ink) [[lang=bn]_&]:font-sans"><span data-i18n="pt.83">Dhaka</span><span class="rounded-full bg-linear-to-r from-[#d8430c] to-[#f0913f] px-3 py-1 font-sans text-[10px] font-bold tracking-normal text-[#1a0a03]" data-i18n="pt.84">New in 1.4</span></h3>
+      <div class="mb-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {dhaka.map(r => (
+          <article class={`${card} overflow-hidden ${cardTitle}`}><GlowingEffect client:visible />
+            <img loading="lazy" decoding="async" width="1280" height="720" src={`${P}/${r.img}.jpg`} alt={`${r.en} race route in Dhaka`} class="aspect-video w-full object-cover">
+            <div class="p-5 [&_p]:mt-3 [&_p]:text-xs [&_p]:leading-6 [&_p]:text-(--ink-3)"><h3 data-i18n={`${r.key}.name`}>{r.en}</h3>
+            <p data-i18n={r.key}>{r.text}</p></div></article>
+        ))}
+      </div>
+      <h3 class="mb-5 font-['Cinzel'] text-base font-semibold tracking-[.04em] text-(--ink) [[lang=bn]_&]:font-sans" data-i18n="pt.85">The villages</h3>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {roads.map(r => (
           <article class={`${card} overflow-hidden ${cardTitle}`}><GlowingEffect client:visible />
