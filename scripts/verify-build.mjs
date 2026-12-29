@@ -24,7 +24,7 @@ for (const file of protectedFiles) {
 }
 for (const file of ['index.html', 'shakchunnir-badhon/index.html', 'shakchunnir-badhon/privacy.html', 'pagla-taan/privacy.html', 'pagla-mair/privacy.html', '404.html', 'shakchunnir-badhon/play/index.html',
   'bn/shakchunnir-badhon/index.html', 'shakchunni/index.html', 'bn/shakchunni/index.html',
-  'pagla-taan/index.html', 'bn/pagla-taan/index.html']) {
+  'pagla-taan/index.html', 'bn/pagla-taan/index.html', 'pagla-mair/index.html', 'bn/pagla-mair/index.html']) {
   const html = await readFile(path.join(dist, file), 'utf8');
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
   for (const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {

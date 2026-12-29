@@ -1,0 +1,179 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import GlowingEffect from './ui/GlowingEffect';
+import MovingBorder from './ui/MovingBorder';
+import BorderGlow from './ui/BorderGlow';
+import { eyebrow, h2Small, ivory, lead, body, rule, band } from '../lib/theme';
+// Pagla Mair: one page, two URLs, /pagla-mair/ (English) and /bn/pagla-mair/ (Bangla; src/middleware.ts swaps the
+// data-i18n text at build time). Images in public/img/pagla-mair/: shot-* and stage-* are real in-game captures,
+// fighter-* and hero are the game's own fighter models on the poster background (the game repo's tools/promo_cards.gd).
+// Not released yet: the store buttons read "Coming soon to Google Play" and link nowhere. At launch, do what
+// PaglaTaanPage does with PAGLA_LIVE.
+interface Props { lang: 'en' | 'bn' }
+const { lang } = Astro.props;
+const meta = lang === 'bn' ? {
+  title: 'পাগলা মাইর · বাংলাদেশি ফাইটিং গেম, অ্যান্ড্রয়েডে',
+  description: 'পাগলা মাইর (Pagla Mair): কুহক স্টুডিওর বাংলাদেশি ফাইটিং গেম। ভুঁড়িওয়ালা বাচ্চু থেকে মায়াবী মেহের, দশজন লড়াকু, হাট, মেলা, ফেরিঘাট আর ছাদে মারামারি।',
+} : {
+  title: 'Pagla Mair · Bangladeshi Fighting Game for Android',
+  description: 'Pagla Mair (পাগলা মাইর) is a Bangladeshi 2.5D fighting game by KUHAK Studio: ten desi fighters, six stages from the village haat to an Old Dhaka rooftop. Coming soon to Android.',
+};
+const P = '/img/pagla-mair';
+const card = "card relative rounded-2xl border border-(--line)/10 bg-linear-to-b from-(--t-1)/90 to-(--t-2)/90 shadow-[inset_0_1px_0_0_rgba(252,238,210,.07)] transition-transform duration-300 motion-safe:hover:-translate-y-1";
+const cardTitle = "[&_h3]:font-['Cinzel'] [&_h3]:text-base [&_h3]:font-semibold [&_h3]:tracking-[.04em] [&_h3]:text-(--ink) [[lang=bn]_&_h3]:font-sans";
+const pill = 'relative inline-flex min-h-12 items-center gap-3 rounded-full px-6 text-xs font-bold';
+// names, lines and supers are the game's own (data/fighters/*/fighter.tres)
+const fighters = [
+  ['bakkar', 'বাবরি বক্কর', 'Babri Bakkar', 'Dhallywood hero wannabe. The hair does the talking.', 'Cinema Entry'],
+  ['bachchu', 'ভুঁড়িওয়ালা বাচ্চু', 'Bhuriwala Bachchu', 'Akhara wrestler. The belly is the weapon.', 'Akhara Bomb'],
+  ['kashem', 'কঞ্চি কাশেম', 'Konchi Kashem', 'Bamboo-scaffold worker. All arms and legs.', 'Scaffold Breaker'],
+  ['dulal', 'ধোঁয়া দুলাল', 'Dhoa Dulal', 'Bus-stand chainsmoker, never quite sober. Sways, sips and fights in his own cloud.', 'Lung Buster'],
+  ['kuddus', 'কাইল্লা কুদ্দুস', 'Kaillya Kuddus', "A beating in the pitch dark. You'll never know who hit you!", 'Pitch Dark'],
+  ['pintu', 'পিচ্চি পিন্টু', 'Picchi Pintu', "Tea-stall 'boy', thirty years old. Tiny and everywhere.", 'Pinch Storm'],
+  ['popy', 'পুঁচকি পপি', 'Puchki Popy', "Her village's best hadudu raider. Double jump, slide, gone.", 'Kabaddi Raid'],
+  ['julekha', 'জটলা জুলেখা', 'Jotla Julekha', 'Ghat fish seller. Her hair is a rope, a net and a trap.', 'Hair Prison'],
+  ['bilkis', 'ভুঁড়ি বিলকিস', 'Bhuri Bilkis', "The lane's aunty. One belly bump and you're off the wall.", 'Gully Quake'],
+  ['meher', 'মায়াবী মেহের', 'Mayabi Meher', 'Star of the hadudu team. Charming off the field, merciless on it.', 'Web of Maya'],
+];
+const stages = [
+  { img: 'haat', bn: 'পাগলা হাট', en: 'Pagla Haat', text: 'Market day: fish, vegetables, chickens and endless bargaining.' },
+  { img: 'cha-stall', bn: 'বটতলার চা-স্টল', en: 'Bot-tola Cha Stall', text: 'Village tea stall under a giant banyan. Cha, adda, and a rooster.' },
+  { img: 'mela', bn: 'নাগরদোলা মেলা', en: 'Nagordola Mela', text: 'Night fair: Ferris wheel, circus banners, a loudspeaker calling the fight.' },
+  { img: 'ferighat', bn: 'ফেরিঘাট', en: 'Ferry Ghat', text: 'River ghat at sunset. Launch horns, luggage, ‘last launch!’' },
+  { img: 'rooftop', bn: 'ছাদের আড্ডা', en: 'Chader Adda', text: 'Old Dhaka rooftop at night: water tanks, washing lines, fairy lights, pigeons, nosy neighbours.' },
+  { img: 'jatra', bn: 'যাত্রাপালার মঞ্চ', en: 'Jatra Stage', text: 'Bonus: a village jatra at night, with harmonium, dhol and a king who faints. Beat Arcade to open it.' },
+];
+const modes = [
+  ['arcade', 'আর্কেড', 'Arcade', 'Seven rivals in a row, your old enemy last, then your fighter’s own ending.'],
+  ['cpu', 'কম্পিউটারের লগে', 'VS CPU', 'Pick a fighter, a rival, a stage and the weather. Easy, normal or hard.'],
+  ['two', 'দুইজন মিল্লা', '2 Players', 'Fight a friend on one phone: one on the touch buttons, one on a gamepad.'],
+  ['training', 'প্র্যাকটিস', 'Training', 'A short lesson for the first time, and a place to practise every move.'],
+];
+const shotAlt = ['Konchi Kashem kicks Bhuri Bilkis in the village market while the crowd cheers', 'Dhoa Dulal blasts Puchki Popy with smoke at the ferry ghat at sunset',
+  'Babri Bakkar throws Bhuriwala Bachchu into the air on the jatra stage', 'Jotla Julekha hits Picchi Pintu at the night fair',
+  'Mayabi Meher kicks Babri Bakkar on an Old Dhaka rooftop', 'Kaillya Kuddus jumps at Bhuriwala Bachchu under the banyan tree',
+  'Bhuri Bilkis knocks Konchi Kashem down in the market', 'Babri Bakkar sweeps Mayabi Meher off her feet on the rooftop'];
+const gameNode = {
+  name: 'Pagla Mair', alternateName: 'পাগলা মাইর', operatingSystem: 'Android', gamePlatform: 'Android',
+  genre: ['Fighting', 'Arcade'],
+};
+---
+<SiteLayout game lang={lang} alternates={{ en: '/pagla-mair/', bn: '/bn/pagla-mair/' }} title={meta.title} description={meta.description}
+  image="/img/social/pagla-mair.jpg" imageAlt="Pagla Mair: the ten fighters of the game on an emerald sunburst poster." gameNode={gameNode}>
+
+<header class="relative isolate w-full min-w-0 overflow-hidden border-b border-(--line)/10 bg-(--night) lg:flex lg:h-[clamp(540px,38vw,780px)] lg:items-center">
+  <picture class="block lg:absolute lg:inset-y-0 lg:right-0 lg:-z-20 lg:w-[70%]">
+    <source media="(max-width: 767px)" srcset={`${P}/hero-mobile.webp`} />
+    <img decoding="async" src={`${P}/hero.webp`} alt="The ten fighters of Pagla Mair striking their poses" width="1920" height="984" class="aspect-[1920/984] w-full object-cover lg:aspect-auto lg:h-full" fetchpriority="high" />
+  </picture>
+  <div class="pointer-events-none absolute inset-y-0 left-[30%] -z-10 hidden w-[16%] bg-linear-to-r from-(--night) to-transparent lg:block" aria-hidden="true"></div>
+  <div class="relative mx-auto w-full max-w-[1320px] px-5 pt-8 pb-10 sm:px-8 md:py-12">
+    <div class="max-w-2xl lg:max-w-[31%]">
+      <p class={eyebrow} data-i18n="pt.hero.label">A KUHAK ORIGINAL / COMING SOON TO ANDROID</p>
+      <h1 class={`font-['Atma'] text-5xl leading-snug lg:text-6xl ${ivory}`} lang="bn">পাগলা মাইর<span class="sr-only" lang="en"> | Pagla Mair</span></h1>
+      <p class="mt-3 font-['Cinzel'] text-sm font-semibold tracking-[.18em] text-(--ink-2)">Pagla Mair</p>
+      <p class={`mt-6 text-[1.75rem] leading-snug ${lead}`} data-i18n="pm.hero.lead">Ten fighters.<br>One mad beating.</p>
+      <p class={`mt-4 ${body}`} data-i18n="pm.hero.intro">A desi fighting game where the belly, the hair and the smoke are the weapons, and the whole para comes out to watch.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <span class="relative inline-flex rounded-full bg-(--line)/10 p-px"><BorderGlow client:visible /><span class={`${pill} z-10 bg-linear-to-r from-[#d8430c] to-[#f0913f] text-[#1a0a03]`}><span data-i18n="pt.soon">Coming soon to Google Play</span></span></span>
+        <a href="#screens" class="relative inline-flex rounded-full bg-(--line)/10 p-px"><BorderGlow client:visible /><span class={`${pill} z-10 bg-linear-to-r from-[#1c0c05] to-[#0a0705] text-[#fceed2]`}><span data-i18n="nav.gallery">Gallery</span><span class="text-base text-[#f59a3c]" aria-hidden="true">↗︎</span></span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class={`relative isolate py-14 md:py-20 ${band.teal}`}>
+    <div class="text-center wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+      <p class={`${eyebrow} justify-center after:h-px after:w-8 after:shrink-0 after:bg-linear-to-l after:from-transparent after:to-(--accent-2)`} data-i18n="pm.50">A crazy desi fighting game</p>
+      <p class="mx-auto mb-5 max-w-[760px] lead font-['Cormorant_Garamond'] text-2xl leading-snug font-medium text-(--lead) italic md:text-[1.75rem] [[lang=bn]_&]:font-sans [[lang=bn]_&]:text-xl [[lang=bn]_&]:not-italic" data-i18n="pm.51">Belly bumps, hair whips, long bamboo legs and one kick that sends
+      a man across the market. Everyone here fights with what they have.</p>
+      <ul class="justify-center pills my-5 flex flex-wrap gap-2 [&>li]:rounded-full [&>li]:border [&>li]:border-(--line)/15 [&>li]:bg-(--line)/[.04] [&>li]:px-4 [&>li]:py-1 [&>li]:text-[11px] [&>li]:text-(--ink-2)"><li data-i18n="game.52">Android</li><li data-i18n="game.53">Free, with ads</li><li data-i18n="game.54">Bangla &amp; English</li><li data-i18n="pt.53">Plays offline</li><li data-i18n="game.55">For ages 13+</li></ul>
+      <div class="justify-center actions mt-5 flex flex-wrap gap-3">
+        <span class="soon relative inline-flex overflow-hidden rounded-full p-px"><MovingBorder client:visible /><span class="relative z-10 inline-flex items-center gap-3 rounded-full border border-[#f59a3c]/25 bg-[#0d0805]/95 px-6 py-2.5 text-xs font-bold text-[#f5c48a]"><span data-i18n="pt.soon">Coming soon to Google Play</span></span></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="fighters" class={`relative isolate py-16 md:py-24 ${band.dusk} ${rule}`}>
+    <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+      <p class={eyebrow} data-i18n="pm.60">Pick your fighter</p>
+      <h2 data-i18n="pm.61" class={`${h2Small} mb-3 ${ivory}`}>Ten bodies, ten ways to hit</h2>
+      <p class="mb-8 max-w-[720px] muted text-sm leading-7 text-(--ink-3)" data-i18n="pm.62">You can guess how they fight from the nickname. Each one has
+      special moves and a super of their own, and all ten are open from the start.</p>
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {fighters.map(([id, bn, en, line, sup]) => (
+          <li class={`${card} group overflow-hidden`}>
+            <div class="relative aspect-square overflow-hidden"><img loading="lazy" decoding="async" width="640" height="640" src={`${P}/fighter-${id}.webp`} alt={`${en}, a fighter in Pagla Mair`} class="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"></div>
+            <div class="px-4 pt-4 pb-5"><h3 class="font-['Atma'] text-xl leading-snug text-(--accent)" lang="bn">{bn}</h3>
+            <span class="mt-1 block font-['Cinzel'] text-xs font-semibold tracking-[.08em] text-(--ink)">{en}</span>
+            <p class="mt-3 text-xs leading-5 text-(--ink-2)" data-i18n={`pm.f.${id}`}>{line}</p>
+            <span class="mt-3 block text-[11px] text-(--ink-3)" data-i18n={`pm.s.${id}`}>Super: {sup}</span></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="stages" class={`relative isolate py-16 md:py-24 ${band.mist} ${rule}`}>
+    <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+      <p class={eyebrow} data-i18n="pm.70">The stages</p>
+      <h2 data-i18n="pm.71" class={`${h2Small} mb-3 ${ivory}`}>Six places to get beaten up</h2>
+      <p class="mb-9 max-w-[720px] muted text-sm leading-7 text-(--ink-3)" data-i18n="pm.72">People stop what they are doing, make a ring and shout.
+      Fight in clear weather, monsoon rain or a kalboishakhi storm.</p>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {stages.map(s => (
+          <article class={`${card} overflow-hidden ${cardTitle}`}><GlowingEffect client:visible />
+            <img loading="lazy" decoding="async" width="960" height="540" src={`${P}/stage-${s.img}.jpg`} alt={`A fight at ${s.en}`} class="aspect-video w-full object-cover">
+            <div class="p-5 [&_p]:mt-3 [&_p]:text-xs [&_p]:leading-6 [&_p]:text-(--ink-3)"><div class="flex flex-wrap items-baseline gap-3"><h3 class="!font-['Atma'] !text-xl !text-(--accent)" lang="bn">{s.bn}</h3><span class="font-['Cinzel'] text-xs font-semibold tracking-[.06em] text-(--ink)">{s.en}</span></div>
+            <p data-i18n={`pm.stage.${s.img}`}>{s.text}</p></div></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="modes" class={`relative isolate py-16 md:py-24 ${band.teal} ${rule}`}>
+    <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+      <p class={eyebrow} data-i18n="pm.80">Ways to play</p>
+      <h2 data-i18n="pm.81" class={`${h2Small} mb-8 ${ivory}`}>Alone, or against a friend</h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {modes.map(([id, bn, en, text]) => (
+          <article class={`${card} p-6`}><GlowingEffect client:visible />
+            <h3 class="font-['Atma'] text-2xl leading-snug text-(--accent)" lang="bn">{bn}</h3>
+            <span class="mt-1 block font-['Cinzel'] text-xs font-semibold tracking-[.08em] text-(--ink)">{en}</span>
+            <p class="mt-3 text-sm leading-7 text-(--ink-3)" data-i18n={`pm.mode.${id}`}>{text}</p></article>
+        ))}
+      </div>
+      <p class="mt-8 max-w-[760px] text-sm leading-7 text-(--ink-2)" data-i18n="pm.82">Light hit, heavy hit, special, and a super when the bar is full, plus a throw for anyone who blocks too much. Big hits shout ঢিশুম! across the screen, and the last blow of a match lands in slow motion.</p>
+    </div>
+  </section>
+
+  <section id="screens" class={`relative isolate py-16 md:py-24 ${band.night} ${rule}`}>
+    <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+      <p class={eyebrow} data-i18n="game.93">From the game</p>
+      <h2 data-i18n="pm.90" class={`${h2Small} mb-8 ${ivory}`}>Straight from the fight</h2>
+      <div class="shots flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-2 xl:grid-cols-4 md:gap-5 md:overflow-visible [&>figure]:min-w-0 [&>figure]:flex-[0_0_85%] [&>figure]:snap-start [&>figure]:transition-all [&>figure]:duration-300 pointer-fine:[&:has(>figure:hover)>figure:not(:hover)]:scale-[.97] pointer-fine:[&:has(>figure:hover)>figure:not(:hover)]:opacity-55 pointer-fine:[&:has(>figure:hover)>figure:not(:hover)]:blur-[2px]">
+        {shotAlt.map((alt, i) => (
+          <figure><a class="screenshot-open group relative block cursor-zoom-in overflow-hidden rounded-lg [&>img]:aspect-video [&>img]:w-full [&>img]:rounded-lg [&>img]:border [&>img]:border-(--line)/15 [&>img]:object-cover [&>img]:transition-all [&>img]:duration-500 motion-safe:[&:hover>img]:scale-105" href={`${P}/shot-${i + 1}.jpg`}>
+            <img src={`${P}/shot-${i + 1}.jpg`} alt={alt} loading="lazy" width="1280" height="720" />
+            <span class="absolute right-2 bottom-2 grid size-8 place-items-center rounded-full bg-linear-to-br from-[#e2560f] to-[#f59a3c] text-lg text-[#1a0a03]" aria-hidden="true">↗︎</span></a></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class={`relative isolate py-16 md:py-24 ${band.dusk} ${rule}`}>
+    <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
+      <p class={eyebrow} data-i18n="game.109">Questions</p>
+      <h2 data-i18n="game.110" class={`${h2Small} mb-5 ${ivory}`}>FAQ</h2>
+      <div class="faq max-w-4xl [&_details]:border-b [&_details]:border-(--line)/10 [&_details]:px-4 [&_details]:py-6 [&_details[open]]:rounded-xl [&_details[open]]:bg-[#f04f06]/[.07] [&_summary]:flex [&_summary]:cursor-pointer [&_summary]:list-none [&_summary]:items-center [&_summary]:justify-between [&_summary]:gap-5 [&_summary]:text-sm [&_summary]:font-bold [&_summary]:after:text-xl [&_summary]:after:text-(--accent) [&_summary]:after:content-['+'] [&_details[open]_summary]:after:content-['−'] [&_p]:mt-4 [&_p]:text-sm [&_p]:leading-7 [&_p]:text-(--ink-3) [&_a]:text-(--accent) [&_a]:underline">
+        <details><summary data-i18n="game.111">Is it free?</summary><p data-i18n="pm.100">Yes. Now and then a full-screen ad plays between matches, never during a fight. Nothing that makes a fighter stronger is for sale.</p></details>
+        <details><summary data-i18n="game.113">When and where can I play it?</summary><p data-i18n="pt.121">It is coming soon to Google Play for Android phones, free. Follow the studio on Facebook to hear the day it launches.</p></details>
+        <details><summary data-i18n="game.115">Which languages?</summary><p data-i18n="pm.101">Bangla and English, switchable in the settings.</p></details>
+        <details><summary data-i18n="pt.123">Do I need the internet?</summary><p data-i18n="pm.102">No. The game plays offline; only the ads need a connection.</p></details>
+        <details><summary data-i18n="pm.103">Are the fights bloody?</summary><p data-i18n="pm.104">No. It is slapstick: loud slaps, belly bumps and people flying about, with no blood. One fighter smokes and drinks, so the game is meant for ages 13 and over.</p></details>
+        <details><summary data-i18n="game.121">What data does the game collect?</summary><p data-i18n="pm.105">The game keeps your settings and Arcade progress on your phone only. Ads are served by Google AdMob, which collects some device data. See the <a href="/pagla-mair/privacy.html">privacy policy</a>.</p></details>
+      </div>
+    </div>
+  </section>
+<section class={`game-community relative isolate py-16 text-center ${band.deep} ${rule}`}><div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8"><a class="relative inline-flex rounded-full bg-(--line)/10 p-px" href="https://www.facebook.com/kuhakstudio" target="_blank" rel="noopener noreferrer"><BorderGlow client:visible /><span class={`${pill} z-10 bg-linear-to-r from-[#1c0c05] to-[#0a0705] text-[#fceed2]`}><span data-i18n="nav.follow">Follow the studio</span><span class="text-base text-[#f59a3c]" aria-hidden="true">↗︎</span></span></a></div></section></main>
+</SiteLayout>

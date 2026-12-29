@@ -13,6 +13,8 @@ const pages: [string, string[]][] = [
   ['/pagla-taan/', ['src/components/PaglaTaanPage.astro', 'public/img/pagla-taan', ...shared]],
   ['/bn/pagla-taan/', ['src/components/PaglaTaanPage.astro', 'public/img/pagla-taan', 'src/middleware.ts', ...shared]],
   ['/pagla-taan/privacy.html', ['src/data/privacy-pagla-taan.html']],
+  ['/pagla-mair/', ['src/components/PaglaMairPage.astro', 'public/img/pagla-mair', ...shared]],
+  ['/bn/pagla-mair/', ['src/components/PaglaMairPage.astro', 'public/img/pagla-mair', 'src/middleware.ts', ...shared]],
   ['/pagla-mair/privacy.html', ['src/data/privacy-pagla-mair.html']],
 ];
 const lastmod = (files: string[]) => {

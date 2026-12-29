@@ -5,7 +5,7 @@ import translations from './data/translations.json';
 // element's data-i18n text is swapped for its Bangla (what site.js does in the browser on English pages), so the
 // Bangla is in the HTML that search engines read. Links to pages that have a Bangla twin go to the twin.
 const dictionary = translations as Record<string, string>;
-const TWINS = ['/shakchunnir-badhon/', '/shakchunni/', '/pagla-taan/'];
+const TWINS = ['/shakchunnir-badhon/', '/shakchunni/', '/pagla-taan/', '/pagla-mair/'];
 const decode = (s: string) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 
 export function toBangla(html: string, page: string): string {
