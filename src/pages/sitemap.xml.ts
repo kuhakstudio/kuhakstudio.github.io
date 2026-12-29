@@ -13,6 +13,7 @@ const pages: [string, string[]][] = [
   ['/pagla-taan/', ['src/components/PaglaTaanPage.astro', 'public/img/pagla-taan', ...shared]],
   ['/bn/pagla-taan/', ['src/components/PaglaTaanPage.astro', 'public/img/pagla-taan', 'src/middleware.ts', ...shared]],
   ['/pagla-taan/privacy.html', ['src/data/privacy-pagla-taan.html']],
+  ['/pagla-mair/privacy.html', ['src/data/privacy-pagla-mair.html']],
 ];
 const lastmod = (files: string[]) => {
   try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { encoding: 'utf8' }).trim(); } catch { return ''; }

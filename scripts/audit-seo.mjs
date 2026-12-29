@@ -14,6 +14,7 @@ const pages = [
   ['pagla-taan/index.html', '/pagla-taan/'],
   ['bn/pagla-taan/index.html', '/bn/pagla-taan/'],
   ['pagla-taan/privacy.html', '/pagla-taan/privacy.html'],
+  ['pagla-mair/privacy.html', '/pagla-mair/privacy.html'],
   ['404.html', '/404.html'],
 ];
 const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m => [m[1], m[2]]));

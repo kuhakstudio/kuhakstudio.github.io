@@ -21,6 +21,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   // The production build emits the legacy .html alias; support it in Astro dev too.
   if (context.url.pathname === '/shakchunnir-badhon/privacy.html') return context.rewrite('/shakchunnir-badhon/privacy/');
   if (context.url.pathname === '/pagla-taan/privacy.html') return context.rewrite('/pagla-taan/privacy/');
+  if (context.url.pathname === '/pagla-mair/privacy.html') return context.rewrite('/pagla-mair/privacy/');
   const response = await next();
   if (!context.url.pathname.startsWith('/bn/') || !response.headers.get('content-type')?.includes('text/html')) return response;
   return new Response(toBangla(await response.text(), context.url.pathname), response);
