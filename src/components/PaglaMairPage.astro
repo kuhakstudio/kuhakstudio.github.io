@@ -27,7 +27,7 @@ const fighters = [
   ['bakkar', 'বাবরি বক্কর', 'Babri Bakkar', 'Dhallywood hero wannabe. The hair does the talking.', 'Cinema Entry'],
   ['bachchu', 'ভুঁড়িওয়ালা বাচ্চু', 'Bhuriwala Bachchu', 'Akhara wrestler. The belly is the weapon.', 'Akhara Bomb'],
   ['kashem', 'কঞ্চি কাশেম', 'Konchi Kashem', 'Bamboo-scaffold worker. All arms and legs.', 'Scaffold Breaker'],
-  ['dulal', 'ধোঁয়া দুলাল', 'Dhoa Dulal', 'Bus-stand chainsmoker, never quite sober. Sways, sips and fights in his own cloud.', 'Lung Buster'],
+  ['dulal', 'ধোঁয়া দুলাল', 'Dhoa Dulal', 'Bus-stand tea man, up all night, never quite awake. Sways, sips strong tea and fights in his own steam.', 'Kettle Burst'],
   ['kuddus', 'কাইল্লা কুদ্দুস', 'Kaillya Kuddus', "A beating in the pitch dark. You'll never know who hit you!", 'Pitch Dark'],
   ['pintu', 'পিচ্চি পিন্টু', 'Picchi Pintu', "Tea-stall 'boy', thirty years old. Tiny and everywhere.", 'Pinch Storm'],
   ['popy', 'পুঁচকি পপি', 'Puchki Popy', "Her village's best hadudu raider. Double jump, slide, gone.", 'Kabaddi Raid'],
@@ -49,7 +49,7 @@ const modes = [
   ['two', 'দুইজন মিল্লা', '2 Players', 'Fight a friend on one phone: one on the touch buttons, one on a gamepad.'],
   ['training', 'প্র্যাকটিস', 'Training', 'A short lesson for the first time, and a place to practise every move.'],
 ];
-const shotAlt = ['Konchi Kashem kicks Bhuri Bilkis in the village market while the crowd cheers', 'Dhoa Dulal blasts Puchki Popy with smoke at the ferry ghat at sunset',
+const shotAlt = ['Konchi Kashem kicks Bhuri Bilkis in the village market while the crowd cheers', 'Dhoa Dulal blasts Puchki Popy with hot steam at the ferry ghat at sunset',
   'Babri Bakkar throws Bhuriwala Bachchu into the air on the jatra stage', 'Jotla Julekha hits Picchi Pintu at the night fair',
   'Mayabi Meher kicks Babri Bakkar on an Old Dhaka rooftop', 'Kaillya Kuddus jumps at Bhuriwala Bachchu under the banyan tree',
   'Bhuri Bilkis knocks Konchi Kashem down in the market', 'Babri Bakkar sweeps Mayabi Meher off her feet on the rooftop'];
@@ -73,7 +73,7 @@ const gameNode = {
       <h1 class={`font-['Atma'] text-5xl leading-snug lg:text-6xl ${ivory}`} lang="bn">পাগলা মাইর<span class="sr-only" lang="en"> | Pagla Mair</span></h1>
       <p class="mt-3 font-['Cinzel'] text-sm font-semibold tracking-[.18em] text-(--ink-2)">Pagla Mair</p>
       <p class={`mt-6 text-[1.75rem] leading-snug ${lead}`} data-i18n="pm.hero.lead">Ten fighters.<br>One mad beating.</p>
-      <p class={`mt-4 ${body}`} data-i18n="pm.hero.intro">A desi fighting game where the belly, the hair and the smoke are the weapons, and the whole para comes out to watch.</p>
+      <p class={`mt-4 ${body}`} data-i18n="pm.hero.intro">A desi fighting game where a big belly, long hair and a hot kettle are the weapons, and the whole para comes out to watch.</p>
       <div class="mt-7 flex flex-wrap gap-3">
         <span class="relative inline-flex rounded-full bg-(--line)/10 p-px"><BorderGlow client:visible /><span class={`${pill} z-10 bg-linear-to-r from-[#d8430c] to-[#f0913f] text-[#1a0a03]`}><span data-i18n="pt.soon">Coming soon to Google Play</span></span></span>
         <a href="#screens" class="relative inline-flex rounded-full bg-(--line)/10 p-px"><BorderGlow client:visible /><span class={`${pill} z-10 bg-linear-to-r from-[#1c0c05] to-[#0a0705] text-[#fceed2]`}><span data-i18n="nav.gallery">Gallery</span><span class="text-base text-[#f59a3c]" aria-hidden="true">↗︎</span></span></a>
@@ -170,7 +170,7 @@ const gameNode = {
         <details><summary data-i18n="game.113">When and where can I play it?</summary><p data-i18n="pt.121">It is coming soon to Google Play for Android phones, free. Follow the studio on Facebook to hear the day it launches.</p></details>
         <details><summary data-i18n="game.115">Which languages?</summary><p data-i18n="pm.101">Bangla and English, switchable in the settings.</p></details>
         <details><summary data-i18n="pt.123">Do I need the internet?</summary><p data-i18n="pm.102">No. The game plays offline; only the ads need a connection.</p></details>
-        <details><summary data-i18n="pm.103">Are the fights bloody?</summary><p data-i18n="pm.104">No. It is slapstick: loud slaps, belly bumps and people flying about, with no blood. One fighter smokes and drinks, so the game is meant for ages 13 and over.</p></details>
+        <details><summary data-i18n="pm.103">Are the fights bloody?</summary><p data-i18n="pm.104">No. It is slapstick: loud slaps, belly bumps and people flying about, with no blood. The game is meant for ages 13 and over.</p></details>
         <details><summary data-i18n="game.121">What data does the game collect?</summary><p data-i18n="pm.105">The game keeps your settings and Arcade progress on your phone only. Ads are served by Google AdMob, which collects some device data. See the <a href="/pagla-mair/privacy.html">privacy policy</a>.</p></details>
       </div>
     </div>
