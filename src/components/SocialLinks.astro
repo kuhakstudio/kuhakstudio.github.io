@@ -1,0 +1,9 @@
+---
+// The studio's social accounts as round icon links (src/lib/social.ts): header, phone menu, home page, footer.
+import { SOCIALS } from '../lib/social';
+interface Props { class?: string; size?: string; icon?: string }
+const { class: list = '', size = 'size-12', icon = 'size-5' } = Astro.props;
+---
+<ul class={`flex ${list}`}>
+  {SOCIALS.map(({ name, href, path }) => <li><a href={href} target="_blank" rel="noopener noreferrer" aria-label={`KUHAK Studio on ${name}`} title={name} class={`inline-flex ${size} items-center justify-center rounded-full border border-(--line)/15 bg-(--line)/[.04] text-(--ink-2) transition-colors hover:border-(--accent)/60 hover:text-(--accent)`}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" class={icon} aria-hidden="true"><path d={path} /></svg></a></li>)}
+</ul>

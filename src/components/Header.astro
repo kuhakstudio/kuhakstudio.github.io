@@ -1,5 +1,6 @@
 ---
 import BrandLogo from './BrandLogo.astro';
+import SocialLinks from './SocialLinks.astro';
 interface Props { game?: boolean }
 const { game = false } = Astro.props;
 const pathname = Astro.url.pathname;
@@ -26,11 +27,12 @@ const item = "rounded-full px-4 py-2 font-['Cinzel'] text-[12px] font-semibold t
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" class="size-[18px] [[data-theme=light]_&]:hidden" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="hidden size-[18px] [[data-theme=light]_&]:block" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" /></svg>
       </button>
-      <a href="https://www.facebook.com/kuhakstudio" target="_blank" rel="noopener noreferrer" class="hidden rounded-full bg-linear-to-r from-[#d8430c] to-[#f0913f] px-5 py-2.5 text-xs font-bold text-[#140904] shadow-[0_0_24px_-6px_#f04f06] transition-[filter] hover:brightness-110 lg:block"><span data-i18n="nav.follow">Follow the studio</span> ↗︎</a>
+      <SocialLinks class="hidden gap-1.5 lg:flex" size="size-10" icon="size-[18px]" />
       <details class="group relative md:hidden">
         <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-(--line)/20 bg-(--line)/[.04] text-lg text-(--ink) marker:hidden" aria-label="Open navigation"><span class="group-open:hidden" aria-hidden="true">☰</span><span class="hidden group-open:block" aria-hidden="true">×</span></summary>
         <div class="absolute top-14 right-0 w-64 rounded-2xl border border-(--line)/15 bg-(--panel)/95 p-3 text-sm text-(--ink) shadow-2xl shadow-black/70 backdrop-blur-xl">
           <a href={gamesLink} class="block rounded-xl px-4 py-3 hover:bg-(--line)/5"><span data-i18n="Games">Games</span></a><a href={studioLink} class="block rounded-xl px-4 py-3 hover:bg-(--line)/5"><span data-i18n="Our story">Our story</span></a>{game && <a href="#screens" class="block rounded-xl px-4 py-3 hover:bg-(--line)/5"><span data-i18n="nav.gallery">Gallery</span></a>}<a href="/#contact" class="block rounded-xl px-4 py-3 hover:bg-(--line)/5"><span data-i18n="Contact">Contact</span></a>
+          <SocialLinks class="mt-2 justify-between border-t border-(--line)/10 px-2 pt-3" size="size-11" />
         </div>
       </details>
     </div>

@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
 import { PLAY_URL, CF_ANALYTICS_TOKEN } from '../lib/utils';
-import { VIDEOS, YOUTUBE_CHANNEL } from '../lib/videos';
+import { VIDEOS } from '../lib/videos';
+import { SOCIALS } from '../lib/social';
 import '@fontsource/atma/700.css';
 import '@fontsource/cinzel/500.css';
 import '@fontsource/cinzel/600.css';
@@ -41,7 +42,7 @@ const graph: Record<string, unknown>[] = [
     '@type': 'Organization', '@id': organizationId, name: 'KUHAK Studio',
     url: site.href, logo: new URL('/img/kuhak-studio-logo.png', site).href,
     description: 'An independent game studio from Bangladesh creating games inspired by Bengali culture, folklore and imagination.',
-    email: 'contact@kuhakstudio.com', sameAs: ['https://www.facebook.com/kuhakstudio', YOUTUBE_CHANNEL],
+    email: 'contact@kuhakstudio.com', sameAs: SOCIALS.map(social => social.href),
   },
   {
     '@type': 'WebSite', '@id': websiteId, name: 'KUHAK Studio', url: site.href,

@@ -1,6 +1,6 @@
 ---
 import Lamp from './ui/Lamp';
-import MovingBorder from './ui/MovingBorder';
+import SocialLinks from './SocialLinks.astro';
 import { eyebrow, h2, ivory, ember, body, band, textLink } from '../lib/theme';
 ---
 <section id="contact" class={`contact-section relative isolate overflow-hidden pt-36 pb-20 text-center md:pt-44 md:pb-28 ${band.deep}`}>
@@ -11,8 +11,8 @@ import { eyebrow, h2, ivory, ember, body, band, textLink } from '../lib/theme';
     <p class={`${eyebrow} justify-center after:h-px after:w-8 after:bg-linear-to-l after:from-transparent after:to-(--accent-2)`}><span data-i18n="03 / Stay close">03 / Stay close</span></p>
     <h2 class={`${h2} text-[clamp(2.2rem,5.6vw,5.2rem)] text-balance`}><span class={ivory} data-i18n="copy.enter">Enter a World</span><br><span class={ember} data-i18n="copy.enchantment">of Enchantment.</span></h2>
     <p class={`muted mx-auto mt-6 max-w-md ${body}`}><span data-i18n="Follow the making of our worlds. Or tell us what’s on your mind.">Follow the making of our worlds. Or tell us what’s on your mind.</span></p>
-    <div class="contact-actions mt-9 flex flex-col items-center justify-center gap-6 md:flex-row">
-      <a class="relative inline-flex overflow-hidden rounded-full p-px" href="https://www.facebook.com/kuhakstudio" target="_blank" rel="noopener noreferrer"><MovingBorder client:visible /><span class="relative z-10 inline-flex min-h-12 items-center gap-6 rounded-full border border-[#f04f06]/30 bg-[#120804]/95 px-7 text-xs font-bold text-[#fceed2]"><span data-i18n="Follow KUHAK Studio">Follow KUHAK Studio</span><span class="text-base text-[#f59a3c]" aria-hidden="true">↗︎</span></span></a>
+    <SocialLinks class="mt-9 flex-wrap justify-center gap-3" />
+    <div class="contact-actions mt-8 flex justify-center">
       <a class={textLink} href="mailto:contact@kuhakstudio.com">contact@kuhakstudio.com ↗︎</a>
     </div>
   </div>
