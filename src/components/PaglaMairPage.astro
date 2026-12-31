@@ -46,13 +46,14 @@ const stages = [
 const modes = [
   ['arcade', 'আর্কেড', 'Arcade', 'Seven rivals in a row, your old enemy last, then your fighter’s own ending.'],
   ['cpu', 'কম্পিউটারের লগে', 'VS CPU', 'Pick a fighter, a rival, a stage and the weather. Easy, normal or hard.'],
-  ['two', 'দুইজন মিল্লা', '2 Players', 'Fight a friend on one phone: one on the touch buttons, one on a gamepad.'],
+  ['two', 'দোস্তগো লগে', 'With Friends', 'Two or four phones on one Wi-Fi or hotspot, no internet needed. Or two players on one phone, with a gamepad.'],
+  ['tag', 'জোড়া মাইর', 'Tag Team', 'Two fighters a side. Swap in the middle of the fight while the other one gets some health back.'],
   ['training', 'প্র্যাকটিস', 'Training', 'A short lesson for the first time, and a place to practise every move.'],
 ];
-const shotAlt = ['Konchi Kashem kicks Bhuri Bilkis in the village market while the crowd cheers', 'Dhoa Dulal blasts Puchki Popy with hot steam at the ferry ghat at sunset',
-  'Babri Bakkar throws Bhuriwala Bachchu into the air on the jatra stage', 'Jotla Julekha hits Picchi Pintu at the night fair',
-  'Mayabi Meher kicks Babri Bakkar on an Old Dhaka rooftop', 'Kaillya Kuddus jumps at Bhuriwala Bachchu under the banyan tree',
-  'Bhuri Bilkis knocks Konchi Kashem down in the market', 'Babri Bakkar sweeps Mayabi Meher off her feet on the rooftop'];
+const shotAlt = ['Konchi Kashem hits Bhuri Bilkis in the village market while the crowd cheers', 'Dhoa Dulal blasts Puchki Popy with hot steam at the ferry ghat at sunset',
+  'Babri Bakkar hits Bhuriwala Bachchu on the jatra stage in front of a full house', 'Jotla Julekha hits Picchi Pintu at the night fair',
+  'Mayabi Meher kicks Babri Bakkar on an Old Dhaka rooftop', 'Bhuriwala Bachchu slams Kaillya Kuddus to the ground under the banyan tree',
+  'A tag team fight, two against two, on the Old Dhaka rooftop', 'Puchki Popy and Dhoa Dulal in the monsoon rain, with the touch buttons on the screen'];
 const gameNode = {
   name: 'Pagla Mair', alternateName: 'পাগলা মাইর', operatingSystem: 'Android', gamePlatform: 'Android',
   genre: ['Fighting', 'Arcade'],
@@ -134,8 +135,8 @@ const gameNode = {
   <section id="modes" class={`relative isolate py-16 md:py-24 ${band.teal} ${rule}`}>
     <div class="wrap mx-auto w-full max-w-[1320px] px-5 sm:px-8">
       <p class={eyebrow} data-i18n="pm.80">Ways to play</p>
-      <h2 data-i18n="pm.81" class={`${h2Small} mb-8 ${ivory}`}>Alone, or against a friend</h2>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <h2 data-i18n="pm.81" class={`${h2Small} mb-8 ${ivory}`}>Alone, or with friends</h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {modes.map(([id, bn, en, text]) => (
           <article class={`${card} p-6`}><GlowingEffect client:visible />
             <h3 class="font-['Atma'] text-2xl leading-snug text-(--accent)" lang="bn">{bn}</h3>
@@ -169,7 +170,7 @@ const gameNode = {
         <details><summary data-i18n="game.111">Is it free?</summary><p data-i18n="pm.100">Yes. Now and then a full-screen ad plays between matches, never during a fight. Nothing that makes a fighter stronger is for sale.</p></details>
         <details><summary data-i18n="game.113">When and where can I play it?</summary><p data-i18n="pt.121">It is coming soon to Google Play for Android phones, free. Follow the studio on Facebook to hear the day it launches.</p></details>
         <details><summary data-i18n="game.115">Which languages?</summary><p data-i18n="pm.101">Bangla and English, switchable in the settings.</p></details>
-        <details><summary data-i18n="pt.123">Do I need the internet?</summary><p data-i18n="pm.102">No. The game plays offline; only the ads need a connection.</p></details>
+        <details><summary data-i18n="pt.123">Do I need the internet?</summary><p data-i18n="pm.102">No. The game plays offline; only the ads need a connection. Phones on one Wi-Fi or hotspot can fight each other without the internet too.</p></details>
         <details><summary data-i18n="pm.103">Are the fights bloody?</summary><p data-i18n="pm.104">No. It is slapstick: loud slaps, belly bumps and people flying about, with no blood. The game is meant for ages 13 and over.</p></details>
         <details><summary data-i18n="game.121">What data does the game collect?</summary><p data-i18n="pm.105">The game keeps your settings and Arcade progress on your phone only. Ads are served by Google AdMob, which collects some device data. See the <a href="/pagla-mair/privacy.html">privacy policy</a>.</p></details>
       </div>
